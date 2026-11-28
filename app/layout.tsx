@@ -25,7 +25,7 @@ export const metadata: Metadata = createMetadata({
 
 export default function RootLayout({ children }) {
   return (
-            <html lang="en" data-lt-installed="true" className={almarai.variable} suppressHydrationWarning>
+            <html lang="en" className={almarai.variable} suppressHydrationWarning>
             <body className="min-h-screen bg-[var(--site-bg)] text-[var(--site-text)] antialiased">
             <script
               dangerouslySetInnerHTML={{
