@@ -3,7 +3,7 @@
 import React, {useEffect, useState} from "react";
 import Link from "next/link";
 import {usePathname} from 'next/navigation'
-import { Languages, Menu as MenuIcon, Moon, Sun, X } from "lucide-react";
+import { Check, Languages, Menu as MenuIcon, Moon, Sun, X } from "lucide-react";
 import {Logo} from "@/components/ui/Logo";
 import {LocaleProvider, useLocale, localeNames, type Locale} from "@/lib/i18n";
 
@@ -76,7 +76,14 @@ const MenuContent = () => {
         <div className="relative">
             <button
                 type="button"
-                onClick={() => mobile ? setLangOpenMobile(v => !v) : setLangOpenDesktop(v => !v)}
+                onClick={() => {
+                    if (mobile) {
+                        setLangOpenMobile(v => !v);
+                        setMobileMenuOpen(false);
+                    } else {
+                        setLangOpenDesktop(v => !v);
+                    }
+                }}
                 className={mobile
                     ? "flex flex-col items-center justify-center gap-1 text-[var(--site-text)]"
                     : "inline-flex items-center gap-2 rounded-full border border-[var(--site-border)] bg-[var(--site-panel)] px-3 py-1.5 text-sm font-medium text-[var(--site-text)] hover:bg-[var(--site-card)] transition-colors"}
@@ -88,15 +95,13 @@ const MenuContent = () => {
                 <Languages className={mobile ? "h-5 w-5" : "h-4 w-4"} aria-hidden="true" />
                 <span className={mobile ? "text-xs font-medium" : ""}>{localeNames[locale]}</span>
             </button>
-            {isOpen && (
-                <div id={pickerId} className={mobile
-                    ? "absolute bottom-14 left-1/2 -translate-x-1/2 min-w-[120px] rounded-xl border border-[var(--site-border)] bg-[var(--site-panel)] p-1 shadow-lg"
-                    : "absolute right-0 top-11 min-w-[140px] rounded-xl border border-[var(--site-border)] bg-[var(--site-panel)] p-1 shadow-lg z-50"}>
+            {!mobile && isOpen && (
+                <div id={pickerId} className="absolute right-0 top-11 min-w-[140px] rounded-xl border border-[var(--site-border)] bg-[var(--site-panel)] p-1 shadow-lg z-50">
                     {locales.map((l) => (
                         <button
                             key={l}
                             type="button"
-                            onClick={() => { setLocale(l); setLangOpenMobile(false); setLangOpenDesktop(false); }}
+                            onClick={() => { setLocale(l); setLangOpenDesktop(false); }}
                             className={`w-full rounded-lg px-3 py-2 text-left text-sm transition-colors ${locale === l ? 'bg-[var(--site-card)] text-[var(--site-text)] font-semibold' : 'text-[var(--site-muted)] hover:bg-[var(--site-card)] hover:text-[var(--site-text)]'}`}
                         >
                             {l === 'en' ? 'English' : l === 'ru' ? 'Русский' : 'Українська'}
@@ -180,6 +185,40 @@ const MenuContent = () => {
                                 </Link>
                             ))}
                         </nav>
+                    </div>
+                </div>
+            )}
+
+            {/* Mobile language sheet — same bottom-sheet pattern as the menu. */}
+            {langOpenMobile && (
+                <div id="language-menu-mobile" className="fixed inset-0 z-50 lg:hidden">
+                    <div className="absolute inset-0 bg-black/40" onClick={() => setLangOpenMobile(false)} />
+                    <div className="absolute inset-x-0 bottom-0 rounded-t-3xl border-t border-[var(--site-border)] bg-[var(--site-bg)] p-5 pb-28 shadow-2xl">
+                        <div className="mb-4 flex items-center justify-between">
+                            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--site-muted)]">{t.ui.language}</p>
+                            <button
+                                type="button"
+                                onClick={() => setLangOpenMobile(false)}
+                                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--site-border)] text-[var(--site-text)]"
+                                aria-label={t.ui.closeLanguage}
+                            >
+                                <X className="h-4 w-4" aria-hidden="true" />
+                            </button>
+                        </div>
+                        <div aria-label={t.ui.language} className="grid gap-1">
+                            {locales.map((l) => (
+                                <button
+                                    key={l}
+                                    type="button"
+                                    onClick={() => { setLocale(l); setLangOpenMobile(false); setLangOpenDesktop(false); }}
+                                    aria-pressed={locale === l}
+                                    className={`flex items-center justify-between rounded-xl px-4 py-3 text-left text-base transition-colors ${locale === l ? 'bg-[var(--site-card)] text-[var(--site-text)] font-semibold' : 'text-[var(--site-muted)] hover:bg-[var(--site-card)] hover:text-[var(--site-text)]'}`}
+                                >
+                                    {l === 'en' ? 'English' : l === 'ru' ? 'Русский' : 'Українська'}
+                                    {locale === l && <Check className="h-4 w-4" aria-hidden="true" />}
+                                </button>
+                            ))}
+                        </div>
                     </div>
                 </div>
             )}

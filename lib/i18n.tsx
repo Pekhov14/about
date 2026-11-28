@@ -21,6 +21,7 @@ type Dictionary = {
     light: string
     dark: string
     closeMenu: string
+    closeLanguage: string
   }
 }
 
@@ -42,6 +43,7 @@ const dictionaries: Record<Locale, Dictionary> = {
       light: 'Light',
       dark: 'Dark',
       closeMenu: 'Close menu',
+      closeLanguage: 'Close language picker',
     },
   },
   ru: {
@@ -61,6 +63,7 @@ const dictionaries: Record<Locale, Dictionary> = {
       light: 'Светлая',
       dark: 'Тёмная',
       closeMenu: 'Закрыть меню',
+      closeLanguage: 'Закрыть выбор языка',
     },
   },
   uk: {
@@ -80,6 +83,7 @@ const dictionaries: Record<Locale, Dictionary> = {
       light: 'Світла',
       dark: 'Темна',
       closeMenu: 'Закрити меню',
+      closeLanguage: 'Закрити вибір мови',
     },
   },
 }
