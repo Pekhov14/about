@@ -36,6 +36,9 @@ const FirstScreen = () => {
                         transition={{duration: 0.7, delay: 0.14, ease: [0.16, 1, 0.3, 1]}}
                     >
                         Anthony Pekhov
+                        <span className="mt-3 block text-2xl font-semibold leading-tight tracking-[-0.03em] text-[var(--site-muted)] sm:text-3xl lg:mt-5 lg:text-4xl">
+                            Backend Developer (PHP / Symfony)
+                        </span>
                     </motion.h1>
 
                     <motion.div

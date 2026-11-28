@@ -4,44 +4,16 @@ import {Menu} from '@/components/layout/Menu';
 import {Providers} from '@/components/Providers';
 import { Metadata } from 'next';
 import { Analytics } from "@vercel/analytics/next"
+import { createMetadata } from '@/lib/seo';
 
-const title = 'Anthony Pekhov - Software Developer';
+const title = 'Anthony Pekhov — Backend Developer (PHP / Symfony)';
 const description = 'Hello, it\'s Anthony. 👋 I\'m a software developer with a focus on backend development. I usually use PHP (OpenCart, Symfony) and do a bit of frontend work in JS (React).';
-const siteUrl = 'https://anton-pekhov.vercel.app/';
-const imgAlt = 'Preview image for Anthony Pekhov'
 
-export const metadata: Metadata = {
-    title: title,
-    description: description,
-    keywords: 'backend, developer, symfony, opencart, php, js',
-    openGraph: {
-        title: title,
-        description: description,
-        url: siteUrl,
-        siteName: "About Anthony Pekhov",
-        type: 'website',
-        images: [
-            {
-                url: `${siteUrl}assets/img/og-card.png`,
-                secureUrl: `${siteUrl}assets/img/og-card.png`,
-                width: 690,
-                height: 326,
-                alt: imgAlt,
-            }
-        ]
-    },
-    twitter: {
-        card: 'summary_large_image',
-        site: '@anthony_pekhov',
-        title: title,
-        description: description,
-        creator: '@anthony_pekhov',
-        images: {
-            url: `${siteUrl}assets/img/og-card.png`,
-            alt: imgAlt,
-        }
-    },
-}
+export const metadata: Metadata = createMetadata({
+    title,
+    description,
+    path: '/',
+});
 
 export default function RootLayout({ children }) {
   return (
@@ -59,9 +31,9 @@ export default function RootLayout({ children }) {
               </div>
             </Providers>
             <Analytics />
-            <link rel="apple-touch-icon" href="/assets/img/og-card.png"/>
-            <link rel="shortcut" href="/assets/img/og-card.png"/>
-            <link rel="msapplication-TileImage" href="/assets/img/og-card.png"/>
+            <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png"/>
+            <link rel="shortcut icon" href="/favicon.ico"/>
+            <link rel="msapplication-TileImage" href="/assets/img/apple-touch-icon.png"/>
             </body>
             </html>
   )

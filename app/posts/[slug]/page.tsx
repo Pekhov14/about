@@ -1,7 +1,9 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/layout/Footer";
 import { ArrowLeft } from "lucide-react";
+import { createMetadata } from "@/lib/seo";
 
 type Post = {
   slug: string;
@@ -38,6 +40,21 @@ const posts: Record<string, Post> = {
     ],
   },
 };
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const post = posts[slug];
+
+  return createMetadata({
+    title: post ? `${post.title} — Anthony Pekhov` : "Post not found — Anthony Pekhov",
+    description: post ? post.intro : "The requested post could not be found.",
+    path: `/posts/${slug}`,
+  });
+}
 
 export default async function PostPage({
   params,

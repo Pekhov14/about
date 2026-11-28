@@ -1,6 +1,14 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import {Footer} from "@/components/layout/Footer";
 import {ArrowRight} from "lucide-react";
+import { createMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = createMetadata({
+    title: "Posts — Anthony Pekhov",
+    description: "Notes on backend development, tools, and things learned along the way.",
+    path: "/posts",
+});
 
 const posts = [
     {
