@@ -1,24 +1,29 @@
-import { BentoGrid, BentoGridItem } from "../ui/bento-grid";
+'use client'
+
 import {FaTelegram, FaLinkedin, FaFilePdf, FaEnvelope} from "react-icons/fa";
 import {Download} from "lucide-react";
 import React from "react";
+import {BentoGrid, BentoGridItem} from "../ui/bento-grid";
+import {useI18n} from "@/components/I18nProvider";
 
 const Contacts = () => {
+    const {t} = useI18n()
+    const copy = t.home.contacts
     const items = [
         {
-            title: <a href='https://t.me/anthony_1654' className="hover:text-[var(--site-accent)] transition-colors">Telegram</a>,
+            title: <a href='https://t.me/anthony_1654' className="hover:text-[var(--site-accent)] transition-colors">{copy.telegram}</a>,
             description: "@Anthony_1654",
             header: '',
             icon: <FaTelegram className="h-5 w-5" />,
         },
         {
-            title: <a href='https://www.linkedin.com/in/anton-pekhov/' className="hover:text-[var(--site-accent)] transition-colors">LinkedIn</a>,
+            title: <a href='https://www.linkedin.com/in/anton-pekhov/' className="hover:text-[var(--site-accent)] transition-colors">{copy.linkedin}</a>,
             description: "/in/anton-pekhov",
             header: '',
             icon: <FaLinkedin className="h-5 w-5" />,
         },
         {
-            title: "Resume (PDF)",
+            title: copy.resume,
             description: (
                 <a
                     href="/assets/cv/cv_anton_pekhov_backend_developer.pdf"
@@ -26,14 +31,14 @@ const Contacts = () => {
                     className="inline-flex items-center gap-2 rounded-full border border-[var(--site-border)] px-4 py-2 text-sm font-bold text-[var(--site-text)] transition-colors hover:bg-[var(--site-panel)]"
                 >
                     <Download className="h-4 w-4" aria-hidden="true" />
-                    Download CV
+                    {copy.downloadCv}
                 </a>
             ),
             header: '',
             icon: <FaFilePdf className="h-5 w-5" />,
         },
         {
-            title: <a href='mailto:pehovanton21@gmail.com' className="hover:text-[var(--site-accent)] transition-colors">Email</a>,
+            title: <a href='mailto:pehovanton21@gmail.com' className="hover:text-[var(--site-accent)] transition-colors">{copy.email}</a>,
             description: "pehovanton21@gmail.com",
             header: '',
             icon: <FaEnvelope className="h-5 w-5" />,
@@ -46,10 +51,10 @@ const Contacts = () => {
             <div className="relative mx-auto max-w-7xl">
                 <div className="mb-12 text-center">
                     <h2 className="text-4xl font-bold leading-[0.95] tracking-[-0.05em] sm:text-5xl md:text-6xl">
-                        Contacts
+                        {copy.heading}
                     </h2>
                     <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-[var(--site-muted)] sm:text-base">
-                        Remote PHP/Symfony projects: integrations, internal tools and backends for eCommerce, CMS and CRM.
+                        {copy.subtitle}
                     </p>
                 </div>
 

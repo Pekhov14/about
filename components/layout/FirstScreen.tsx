@@ -3,12 +3,14 @@
 import {m} from 'framer-motion'
 import {Download, Github} from 'lucide-react'
 import {getImageProps} from 'next/image'
+import {useI18n} from '@/components/I18nProvider'
 
 const FirstScreen = () => {
-    const tags = ['PHP', 'Symfony', 'OpenCart', 'React', 'SQL']
+    const {t} = useI18n()
+    const hero = t.home.hero
     const heroImage = {
         src: '/assets/img/tony.webp',
-        alt: 'Illustration of Anthony Pekhov',
+        alt: hero.imageAlt,
         fill: true,
         sizes: '(max-width: 1024px) 100vw, 45vw',
         className: 'object-contain object-bottom drop-shadow-[0_20px_50px_color-mix(in_srgb,var(--site-accent)_18%,transparent)]',
@@ -28,7 +30,7 @@ const FirstScreen = () => {
                         animate={{opacity: 1, y: 0}}
                         transition={{duration: 0.55, ease: [0.16, 1, 0.3, 1]}}
                     >
-                        {tags.map((tag) => (
+                        {hero.tags.map((tag) => (
                             <span
                                 key={tag}
                                 className="rounded-full border border-[var(--site-border)] bg-[var(--site-panel)] px-3 py-1.5 text-xs font-bold text-[var(--site-muted)] shadow-sm"
@@ -39,14 +41,14 @@ const FirstScreen = () => {
                     </m.div>
 
                     <m.h1
-                        className="max-w-5xl text-6xl font-bold leading-[0.9] tracking-[-0.07em] sm:text-7xl md:text-8xl lg:text-[8.5rem]"
+                        className="max-w-5xl text-6xl font-bold leading-[0.95] tracking-[0.02em] sm:text-7xl md:text-8xl lg:text-[8.5rem]"
                         initial={{opacity: 0, y: 22}}
                         animate={{opacity: 1, y: 0}}
                         transition={{duration: 0.7, delay: 0.14, ease: [0.16, 1, 0.3, 1]}}
                     >
-                        Anthony Pekhov
-                        <span className="mt-3 block text-2xl font-semibold leading-tight tracking-[-0.03em] text-[var(--site-muted)] sm:text-3xl lg:mt-5 lg:text-4xl">
-                            Backend Developer (PHP / Symfony)
+                        {hero.name}
+                        <span className="mt-4 block text-2xl font-semibold leading-tight tracking-[0.02em] text-[var(--site-muted)] sm:text-3xl lg:mt-6 lg:text-4xl">
+                            {t.role}
                         </span>
                     </m.h1>
 
@@ -62,7 +64,7 @@ const FirstScreen = () => {
                             className="inline-flex items-center gap-2 rounded-full border border-[var(--site-border)] px-5 py-3 text-sm font-bold text-[var(--site-text)] transition-colors hover:bg-[var(--site-panel)]"
                         >
                             <Download className="h-4 w-4" aria-hidden="true" />
-                            Download CV
+                            {hero.downloadCv}
                         </a>
                         <a
                             href="https://github.com/Pekhov14"
@@ -71,7 +73,7 @@ const FirstScreen = () => {
                             className="inline-flex items-center gap-2 rounded-full border border-[var(--site-border)] px-5 py-3 text-sm font-bold text-[var(--site-text)] transition-colors hover:bg-[var(--site-panel)]"
                         >
                             <Github className="h-4 w-4" aria-hidden="true" />
-                            GitHub
+                            {hero.github}
                         </a>
                     </m.div>
                 </div>
@@ -94,8 +96,7 @@ const FirstScreen = () => {
                     <div className="relative aspect-[4/5] w-full translate-y-2 sm:translate-y-4 lg:translate-y-6">
                         <picture>
                             <source media="(min-width: 1024px)" srcSet={desktopImageProps.srcSet}/>
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img {...mobileImageProps}/>
+                            <img {...mobileImageProps} alt={hero.imageAlt}/>
                         </picture>
                     </div>
                 </m.div>

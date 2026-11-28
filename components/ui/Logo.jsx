@@ -1,15 +1,17 @@
 'use client'
 
 import React, {useId} from "react";
+import {useI18n} from '@/components/I18nProvider'
 
 export const Logo = () => {
+    const {t} = useI18n()
     const gradientId = `logoGradient-${useId().replace(/:/g, '')}`;
 
     return (
         <svg version="1.0" xmlns="http://www.w3.org/2000/svg"
              width="51pt" height="48pt" viewBox="0 0 513.000000 487.000000"
              preserveAspectRatio="xMidYMid meet"
-             role="img" aria-label="Anthony Pekhov logo">
+             role="img" aria-label={t.ui.logoAlt}>
 
             <defs>
                 <linearGradient id={gradientId} x1="0%" y1="0%" x2="0%" y2="100%">

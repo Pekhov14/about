@@ -4,6 +4,7 @@ import 'devicon/devicon.min.css'
 import Image from 'next/image'
 import {m} from 'framer-motion'
 import {Braces, Database} from 'lucide-react'
+import {useI18n} from '@/components/I18nProvider'
 
 type Tool = {
     name: string
@@ -12,9 +13,8 @@ type Tool = {
     lucide?: 'database' | 'braces'
 }
 
-const groups: {title: string; tools: Tool[]}[] = [
+const iconGroups: Omit<{title: string; tools: Tool[]}, 'title'>[] = [
     {
-        title: 'Languages',
         tools: [
             {name: 'PHP', devicon: 'devicon-php-plain colored'},
             {name: 'JavaScript', devicon: 'devicon-javascript-plain colored'},
@@ -23,7 +23,6 @@ const groups: {title: string; tools: Tool[]}[] = [
         ],
     },
     {
-        title: 'Frameworks',
         tools: [
             {name: 'Symfony', devicon: 'devicon-symfony-original'},
             {name: 'OpenCart', icon: '/assets/img/opencart.png'},
@@ -32,7 +31,6 @@ const groups: {title: string; tools: Tool[]}[] = [
         ],
     },
     {
-        title: 'Infrastructure',
         tools: [
             {name: 'Git', devicon: 'devicon-git-plain colored'},
             {name: 'Docker', devicon: 'devicon-docker-plain colored'},
@@ -43,7 +41,6 @@ const groups: {title: string; tools: Tool[]}[] = [
         ],
     },
     {
-        title: 'Data',
         tools: [
             {name: 'MySQL / MariaDB', devicon: 'devicon-mariadb-original colored'},
             {name: 'PostgreSQL', devicon: 'devicon-postgresql-plain colored'},
@@ -74,6 +71,13 @@ const ToolIcon = ({tool}: {tool: Tool}) => {
 }
 
 const UsedTools = () => {
+    const {t} = useI18n()
+    const copy = t.home.tools
+    const groups = iconGroups.map((group, index) => ({
+        title: copy.groupTitles[index] ?? '',
+        tools: group.tools,
+    }))
+
     return (
         <section id="toolbox" className="relative overflow-hidden bg-[var(--site-bg)] px-4 py-20 text-[var(--site-text)] sm:px-6 lg:px-8">
             <div className="ap-noise pointer-events-none absolute inset-0 opacity-[0.1]" />
@@ -81,7 +85,7 @@ const UsedTools = () => {
             <div className="relative mx-auto max-w-7xl">
                 <div className="mb-12 text-center">
                     <h2 className="text-4xl font-bold leading-[0.95] tracking-[-0.05em] sm:text-5xl md:text-6xl">
-                        Tools I use
+                        {copy.heading}
                     </h2>
                 </div>
 

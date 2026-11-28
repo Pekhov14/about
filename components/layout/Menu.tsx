@@ -5,9 +5,8 @@ import Link from "next/link";
 import {usePathname} from 'next/navigation'
 import { Check, Languages, Menu as MenuIcon, Moon, Sun, X } from "lucide-react";
 import {Logo} from "@/components/ui/Logo";
-import {LocaleProvider, useLocale, localeNames, type Locale} from "@/lib/i18n";
-
-const locales: Locale[] = ['en', 'ru', 'uk'];
+import {useI18n} from "@/components/I18nProvider";
+import {locales, stripLocale} from "@/lib/i18n";
 
 const MenuContent = () => {
     const [theme, setTheme] = useState<'light' | 'dark'>('dark');
@@ -15,7 +14,7 @@ const MenuContent = () => {
     const [langOpenMobile, setLangOpenMobile] = useState(false);
     const [langOpenDesktop, setLangOpenDesktop] = useState(false);
     const pathname = usePathname()
-    const { locale, setLocale, t } = useLocale();
+    const {locale, t, localizedHref, switchLocale} = useI18n();
 
     const menuItems = [
         {name: t.nav.about, route: '/'},
@@ -27,7 +26,7 @@ const MenuContent = () => {
         {name: t.nav.contacts, route: '/#contacts'},
     ];
 
-    // The inline script in the root layout already applies the saved theme before
+    // The inline script in the root layout applies the saved theme before
     // first paint. Don't write theme attributes here on mount: the initial state
     // is 'dark', which would briefly override a light theme during hydration.
     useEffect(() => {
@@ -65,7 +64,7 @@ const MenuContent = () => {
 
     const isActive = (route: string) => {
         if (route === '/#contacts') return false;
-        return pathname === route;
+        return stripLocale(pathname) === route;
     };
 
     const LanguagePicker = ({ mobile = false }: { mobile?: boolean }) => {
@@ -93,18 +92,18 @@ const MenuContent = () => {
                 aria-controls={pickerId}
             >
                 <Languages className={mobile ? "h-5 w-5" : "h-4 w-4"} aria-hidden="true" />
-                <span className={mobile ? "text-xs font-medium" : ""}>{localeNames[locale]}</span>
+                <span className={mobile ? "text-xs font-medium" : ""}>{t.ui.localeNames[locale]}</span>
             </button>
             {!mobile && isOpen && (
                 <div id={pickerId} className="absolute right-0 top-11 min-w-[140px] rounded-xl border border-[var(--site-border)] bg-[var(--site-panel)] p-1 shadow-lg z-50">
-                    {locales.map((l) => (
+                    {locales.map((item) => (
                         <button
-                            key={l}
+                            key={item}
                             type="button"
-                            onClick={() => { setLocale(l); setLangOpenDesktop(false); }}
-                            className={`w-full rounded-lg px-3 py-2 text-left text-sm transition-colors ${locale === l ? 'bg-[var(--site-card)] text-[var(--site-text)] font-semibold' : 'text-[var(--site-muted)] hover:bg-[var(--site-card)] hover:text-[var(--site-text)]'}`}
+                            onClick={() => { switchLocale(item); setLangOpenDesktop(false); }}
+                            className={`w-full rounded-lg px-3 py-2 text-left text-sm transition-colors ${locale === item ? 'bg-[var(--site-card)] text-[var(--site-text)] font-semibold' : 'text-[var(--site-muted)] hover:bg-[var(--site-card)] hover:text-[var(--site-text)]'}`}
                         >
-                            {l === 'en' ? 'English' : l === 'ru' ? 'Русский' : 'Українська'}
+                            {t.ui.languageNames[item]}
                         </button>
                     ))}
                 </div>
@@ -118,11 +117,11 @@ const MenuContent = () => {
             {/* Top header */}
             <header className="sticky top-0 z-40 w-full border-b border-[var(--site-border)] bg-[var(--site-bg)]/85 backdrop-blur-md">
                 <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-                    <Link href="/" className="flex items-center gap-2 text-[var(--site-text)]">
+                    <Link href={localizedHref('/')} className="flex items-center gap-2 text-[var(--site-text)]">
                         <Logo/>
                         <div className="leading-tight">
                             <p className="font-bold text-[var(--site-text)] text-sm sm:text-base">Anthony Pekhov</p>
-                            <p className="text-[var(--site-muted)] text-xs sm:text-sm">Backend Developer (PHP / Symfony)</p>
+                            <p className="mt-0.5 text-[var(--site-muted)] text-xs sm:text-sm">{t.ui.headerRole}</p>
                         </div>
                     </Link>
 
@@ -130,7 +129,7 @@ const MenuContent = () => {
                         {menuItems.map((item) => (
                             <Link
                                 key={item.route}
-                                href={item.route}
+                                href={localizedHref(item.route)}
                                 aria-current={isActive(item.route) ? 'page' : undefined}
                                 className={isActive(item.route)
                                     ? "text-[var(--site-text)] font-semibold"
@@ -146,7 +145,7 @@ const MenuContent = () => {
                             type="button"
                             onClick={toggleTheme}
                             className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--site-border)] bg-[var(--site-panel)] text-[var(--site-text)] hover:bg-[var(--site-card)] transition-colors"
-                            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+                            aria-label={theme === 'dark' ? t.ui.switchToLight : t.ui.switchToDark}
                         >
                             {theme === 'dark' ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
                         </button>
@@ -177,7 +176,7 @@ const MenuContent = () => {
                             {menuItems.map((item) => (
                                 <Link
                                     key={item.route}
-                                    href={item.route}
+                                    href={localizedHref(item.route)}
                                     onClick={() => setMobileMenuOpen(false)}
                                     className={`rounded-xl px-4 py-3 text-base ${isActive(item.route) ? 'bg-[var(--site-card)] text-[var(--site-text)] font-semibold' : 'text-[var(--site-muted)] hover:bg-[var(--site-card)] hover:text-[var(--site-text)]'}`}
                                 >
@@ -206,16 +205,16 @@ const MenuContent = () => {
                             </button>
                         </div>
                         <div aria-label={t.ui.language} className="grid gap-1">
-                            {locales.map((l) => (
+                            {locales.map((item) => (
                                 <button
-                                    key={l}
+                                    key={item}
                                     type="button"
-                                    onClick={() => { setLocale(l); setLangOpenMobile(false); setLangOpenDesktop(false); }}
-                                    aria-pressed={locale === l}
-                                    className={`flex items-center justify-between rounded-xl px-4 py-3 text-left text-base transition-colors ${locale === l ? 'bg-[var(--site-card)] text-[var(--site-text)] font-semibold' : 'text-[var(--site-muted)] hover:bg-[var(--site-card)] hover:text-[var(--site-text)]'}`}
+                                    onClick={() => { switchLocale(item); setLangOpenMobile(false); setLangOpenDesktop(false); }}
+                                    aria-pressed={locale === item}
+                                    className={`flex items-center justify-between rounded-xl px-4 py-3 text-left text-base transition-colors ${locale === item ? 'bg-[var(--site-card)] text-[var(--site-text)] font-semibold' : 'text-[var(--site-muted)] hover:bg-[var(--site-card)] hover:text-[var(--site-text)]'}`}
                                 >
-                                    {l === 'en' ? 'English' : l === 'ru' ? 'Русский' : 'Українська'}
-                                    {locale === l && <Check className="h-4 w-4" aria-hidden="true" />}
+                                    {t.ui.languageNames[item]}
+                                    {locale === item && <Check className="h-4 w-4" aria-hidden="true" />}
                                 </button>
                             ))}
                         </div>
@@ -253,10 +252,6 @@ const MenuContent = () => {
     );
 };
 
-const Menu = () => (
-    <LocaleProvider>
-        <MenuContent />
-    </LocaleProvider>
-);
+const Menu = () => <MenuContent />;
 
 export {Menu};
