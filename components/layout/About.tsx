@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import {motion} from 'framer-motion'
+import {m} from 'framer-motion'
 
 const About = () => {
     return (
@@ -9,7 +9,7 @@ const About = () => {
             <div className="ap-grid pointer-events-none absolute inset-0 opacity-[0.12]" />
 
             <div className="relative mx-auto max-w-7xl">
-                <motion.div
+                <m.div
                     initial={{opacity: 0, y: 20}}
                     whileInView={{opacity: 1, y: 0}}
                     viewport={{once: true, margin: '-100px'}}
@@ -20,10 +20,10 @@ const About = () => {
                     <h2 className="max-w-4xl text-4xl font-bold leading-[0.95] tracking-[-0.05em] sm:text-5xl md:text-6xl">
                         Who is Anthony?
                     </h2>
-                </motion.div>
+                </m.div>
 
                 <div className="grid gap-5 lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch">
-                    <motion.div
+                    <m.div
                         initial={{opacity: 0, y: 22}}
                         whileInView={{opacity: 1, y: 0}}
                         viewport={{once: true, margin: '-100px'}}
@@ -45,9 +45,9 @@ const About = () => {
                                 I like taking messy parts of a product and making them clearer, faster, and easier to maintain.
                             </p>
                         </div>
-                    </motion.div>
+                    </m.div>
 
-                    <motion.div
+                    <m.div
                         initial={{opacity: 0, y: 22}}
                         whileInView={{opacity: 1, y: 0}}
                         viewport={{once: true, margin: '-100px'}}
@@ -63,14 +63,14 @@ const About = () => {
 
                         <div className="relative flex-1 min-h-[320px] p-4 sm:min-h-[400px] sm:p-6">
                             <Image
-                                src="/assets/img/1.jpeg"
+                                src="/assets/img/pekhov_anton.jpeg"
                                 alt="Anthony Pekhov photo"
                                 fill
                                 sizes="(max-width: 1024px) 100vw, 45vw"
                                 className="object-contain object-center"
                             />
                         </div>
-                    </motion.div>
+                    </m.div>
                 </div>
             </div>
         </section>

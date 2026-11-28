@@ -1,6 +1,6 @@
 'use client'
 
-import {motion} from 'framer-motion'
+import {m} from 'framer-motion'
 import {Download, Github} from 'lucide-react'
 import Image from 'next/image'
 
@@ -13,7 +13,7 @@ const FirstScreen = () => {
 
             <div className="relative mx-auto grid min-h-[calc(100svh-11rem)] max-w-7xl items-center gap-10 lg:min-h-[calc(100svh-7.5rem)] lg:grid-cols-[1.05fr_0.95fr]">
                 <div className="text-center lg:text-left">
-                    <motion.div
+                    <m.div
                         className="mb-7 flex flex-wrap justify-center gap-2 lg:justify-start"
                         initial={{opacity: 0, y: 16}}
                         animate={{opacity: 1, y: 0}}
@@ -27,9 +27,9 @@ const FirstScreen = () => {
                                 {tag}
                             </span>
                         ))}
-                    </motion.div>
+                    </m.div>
 
-                    <motion.h1
+                    <m.h1
                         className="max-w-5xl text-6xl font-bold leading-[0.9] tracking-[-0.07em] sm:text-7xl md:text-8xl lg:text-[8.5rem]"
                         initial={{opacity: 0, y: 22}}
                         animate={{opacity: 1, y: 0}}
@@ -39,9 +39,9 @@ const FirstScreen = () => {
                         <span className="mt-3 block text-2xl font-semibold leading-tight tracking-[-0.03em] text-[var(--site-muted)] sm:text-3xl lg:mt-5 lg:text-4xl">
                             Backend Developer (PHP / Symfony)
                         </span>
-                    </motion.h1>
+                    </m.h1>
 
-                    <motion.div
+                    <m.div
                         className="mt-9 flex flex-wrap justify-center gap-3 lg:justify-start"
                         initial={{opacity: 0, y: 18}}
                         animate={{opacity: 1, y: 0}}
@@ -64,10 +64,10 @@ const FirstScreen = () => {
                             <Github className="h-4 w-4" aria-hidden="true" />
                             GitHub
                         </a>
-                    </motion.div>
+                    </m.div>
                 </div>
 
-                <motion.div
+                <m.div
                     className="relative mx-auto hidden w-full max-w-[34rem] lg:block lg:max-w-none"
                     initial={{opacity: 0, scale: 0.97, y: 12}}
                     animate={{opacity: 1, scale: 1, y: 0}}
@@ -87,12 +87,11 @@ const FirstScreen = () => {
                             src="/assets/img/tony.webp"
                             alt="Illustration of Anthony Pekhov"
                             fill
-                            priority
                             sizes="(max-width: 1024px) 100vw, 45vw"
                             className="object-contain object-bottom drop-shadow-[0_20px_50px_color-mix(in_srgb,var(--site-accent)_18%,transparent)]"
                         />
                     </div>
-                </motion.div>
+                </m.div>
             </div>
         </section>
     )

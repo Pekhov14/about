@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import {Footer} from "@/components/layout/Footer";
 import {ArrowRight} from "lucide-react";
 import { createMetadata } from "@/lib/seo";
 
@@ -68,7 +67,6 @@ export default function Posts() {
                     </div>
                 </div>
             </main>
-            <Footer />
         </>
     );
 }

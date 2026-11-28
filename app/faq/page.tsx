@@ -1,9 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import { Plus } from "lucide-react"
-import { Footer } from "@/components/layout/Footer"
 import { faqCategories } from "@/lib/faq-data"
 
 export default function FAQPage() {
@@ -12,7 +11,7 @@ export default function FAQPage() {
     return (
         <main className="min-h-screen bg-[var(--site-bg)] text-[var(--site-text)]">
             <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-                <motion.div
+                <m.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.55 }}
@@ -24,11 +23,11 @@ export default function FAQPage() {
                     <p className="mt-5 max-w-2xl text-sm leading-7 text-[var(--site-muted)] sm:text-base">
                         A few things people usually ask before an interview or collaboration.
                     </p>
-                </motion.div>
+                </m.div>
 
                 <div className="space-y-12">
                     {faqCategories.map((category, categoryIndex) => (
-                        <motion.section
+                        <m.section
                             key={category.category}
                             initial={{ opacity: 0, y: 18 }}
                             animate={{ opacity: 1, y: 0 }}
@@ -77,11 +76,11 @@ export default function FAQPage() {
                                     )
                                 })}
                             </div>
-                        </motion.section>
+                        </m.section>
                     ))}
                 </div>
 
-                <motion.div
+                <m.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.3 }}
@@ -91,9 +90,8 @@ export default function FAQPage() {
                     <p className="mt-2 max-w-2xl text-sm leading-7 text-[var(--site-muted)] sm:text-base">
                         Send me a message — I&apos;m happy to clarify anything about my experience, process, or availability.
                     </p>
-                </motion.div>
+                </m.div>
             </div>
-            <Footer />
         </main>
     )
 }

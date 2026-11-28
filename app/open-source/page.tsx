@@ -1,30 +1,9 @@
 "use client"
 
 import type React from "react"
-import {
-    Chip,
-    type ChipProps,
-    Table,
-    TableBody,
-    TableCell,
-    TableColumn,
-    TableHeader,
-    TableRow,
-} from "@nextui-org/react"
 import { columns, projects } from "@/public/data/open-source"
 import { GitPullRequest, GitMerge, XCircle, AlertCircle, Clock, CheckCircle, Calendar, ArrowUpRight } from "lucide-react"
-import {Footer} from "@/components/layout/Footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-
-const statusColorMap: Record<string, ChipProps["color"]> = {
-    merged: "success",
-    closed: "danger",
-    open: "warning",
-    draft: "primary",
-    pending: "warning",
-    failed: "danger",
-    approved: "success",
-}
 
 const statusIconMap: Record<string, React.ReactNode> = {
     merged: <GitMerge className="w-3.5 h-3.5" />,
@@ -34,6 +13,16 @@ const statusIconMap: Record<string, React.ReactNode> = {
     pending: <Clock className="w-3.5 h-3.5" />,
     failed: <XCircle className="w-3.5 h-3.5" />,
     approved: <CheckCircle className="w-3.5 h-3.5" />,
+}
+
+const statusClassMap: Record<string, string> = {
+    merged: "text-emerald-700 dark:text-emerald-300",
+    closed: "text-rose-700 dark:text-rose-300",
+    open: "text-amber-700 dark:text-amber-300",
+    draft: "text-sky-700 dark:text-sky-300",
+    pending: "text-amber-700 dark:text-amber-300",
+    failed: "text-rose-700 dark:text-rose-300",
+    approved: "text-emerald-700 dark:text-emerald-300",
 }
 
 const myProjects = [
@@ -218,58 +207,52 @@ export default function OpenSourcePage() {
                         </p>
                     </div>
 
-                    <div className="w-full rounded-2xl border border-[var(--site-border)] bg-[var(--site-panel)] shadow-sm overflow-hidden">
-                        <Table
-                            aria-label="Open source contributions table"
-                            removeWrapper
-                            classNames={{
-                                base: "overflow-x-auto",
-                                th: "bg-[var(--site-card)] text-[var(--site-text)] font-semibold border-b border-[var(--site-border)]",
-                                td: "py-4 text-[var(--site-text)] border-b border-[var(--site-border)]",
-                                tr: "hover:bg-[var(--site-card)]/50 transition-colors",
-                            }}
-                        >
-                            <TableHeader columns={columns}>
-                                {(column) => <TableColumn key={column.uid}>{column.name}</TableColumn>}
-                            </TableHeader>
-                            <TableBody items={sortedProjects}>
-                                {(item) => (
-                                    <TableRow key={item.id}>
-                                        <TableCell className="font-medium text-[var(--site-text)]">{item.project}</TableCell>
-                                        <TableCell>
-                                            <a
-                                                href={item.link}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="text-[var(--site-accent)] hover:opacity-80 underline underline-offset-4 transition-opacity font-medium"
-                                            >
-                                                View PR
-                                            </a>
-                                        </TableCell>
-                                        <TableCell>
-                                            <Chip
-                                                color={statusColorMap[item.status.toLowerCase()]}
-                                                variant="flat"
-                                                startContent={statusIconMap[item.status.toLowerCase()]}
-                                                className="font-medium"
-                                                size="sm"
-                                            >
-                                                {item.status}
-                                            </Chip>
-                                        </TableCell>
-                                        <TableCell>
-                                            <div className="flex items-center gap-2 text-[var(--site-muted)] whitespace-nowrap">
-                                                <Calendar className="w-4 h-4" />
-                                                {item.date}
-                                            </div>
-                                        </TableCell>
-                                        <TableCell className="text-[var(--site-muted)] max-w-md min-w-[220px]">
-                                            {item.description}
-                                        </TableCell>
-                                    </TableRow>
-                                )}
-                            </TableBody>
-                        </Table>
+                    <div className="w-full overflow-x-auto rounded-2xl border border-[var(--site-border)] bg-[var(--site-panel)] shadow-sm">
+                        <table className="w-full min-w-[720px] text-left text-sm">
+                            <thead className="bg-[var(--site-card)] text-[var(--site-text)]">
+                                <tr>
+                                    {columns.map((column) => (
+                                        <th key={column.uid} scope="col" className="border-b border-[var(--site-border)] px-4 py-3 font-semibold">
+                                            {column.name}
+                                        </th>
+                                    ))}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {sortedProjects.map((item) => {
+                                    const status = item.status.toLowerCase();
+
+                                    return (
+                                        <tr key={item.id} className="border-b border-[var(--site-border)] transition-colors last:border-0 hover:bg-[var(--site-card)]/50">
+                                            <td className="px-4 py-4 font-medium text-[var(--site-text)]">{item.project}</td>
+                                            <td className="px-4 py-4">
+                                                <a
+                                                    href={item.link}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="font-medium text-[var(--site-accent)] underline underline-offset-4 transition-opacity hover:opacity-80"
+                                                >
+                                                    View PR
+                                                </a>
+                                            </td>
+                                            <td className="px-4 py-4">
+                                                <span className={`inline-flex items-center gap-1.5 font-medium ${statusClassMap[status] ?? ''}`}>
+                                                    {statusIconMap[status]}
+                                                    {item.status}
+                                                </span>
+                                            </td>
+                                            <td className="whitespace-nowrap px-4 py-4 text-[var(--site-muted)]">
+                                                <span className="inline-flex items-center gap-2">
+                                                    <Calendar className="h-4 w-4" aria-hidden="true" />
+                                                    {item.date}
+                                                </span>
+                                            </td>
+                                            <td className="min-w-[220px] px-4 py-4 text-[var(--site-muted)]">{item.description}</td>
+                                        </tr>
+                                    )
+                                })}
+                            </tbody>
+                        </table>
                     </div>
 
                     <div className="mt-16 mb-8">
@@ -295,7 +278,6 @@ export default function OpenSourcePage() {
                     {renderProjects(jffProjects)}
                 </div>
             </main>
-            <Footer/>
         </>
     )
 }

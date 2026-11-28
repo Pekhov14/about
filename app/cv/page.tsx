@@ -3,7 +3,6 @@
 import Image from "next/image";
 import {DownloadCv} from "@/components/sections/cv/DownloadCv";
 import { CiCoffeeCup } from "react-icons/ci";
-import {Footer} from "@/components/layout/Footer";
 
 export default function Cv() {
 
@@ -126,7 +125,6 @@ export default function Cv() {
                     </div>
                 </div>
             </main>
-            <Footer/>
         </>
     );
 }

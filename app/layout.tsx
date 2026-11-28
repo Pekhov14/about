@@ -1,10 +1,18 @@
 import './globals.css'
-import 'devicon/devicon.min.css';
+import {Almarai} from 'next/font/google';
 import {Menu} from '@/components/layout/Menu';
+import {Footer} from '@/components/layout/Footer';
 import {Providers} from '@/components/Providers';
 import { Metadata } from 'next';
 import { Analytics } from "@vercel/analytics/next"
 import { createMetadata } from '@/lib/seo';
+
+const almarai = Almarai({
+  subsets: ['latin'],
+  weight: ['300', '400', '700', '800'],
+  variable: '--font-almarai',
+  display: 'swap',
+});
 
 const title = 'Anthony Pekhov — Backend Developer (PHP / Symfony)';
 const description = 'Hello, it\'s Anthony. 👋 I\'m a software developer with a focus on backend development. I usually use PHP (OpenCart, Symfony) and do a bit of frontend work in JS (React).';
@@ -17,7 +25,7 @@ export const metadata: Metadata = createMetadata({
 
 export default function RootLayout({ children }) {
   return (
-            <html lang="en" data-lt-installed="true" suppressHydrationWarning>
+            <html lang="en" data-lt-installed="true" className={almarai.variable} suppressHydrationWarning>
             <body className="min-h-screen bg-[var(--site-bg)] text-[var(--site-text)] antialiased">
             <script
               dangerouslySetInnerHTML={{
@@ -28,6 +36,7 @@ export default function RootLayout({ children }) {
               <Menu />
               <div className="pb-20 lg:pb-0">
                 {children}
+                <Footer />
               </div>
             </Providers>
             <Analytics />

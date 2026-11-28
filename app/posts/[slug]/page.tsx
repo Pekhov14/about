@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Footer } from "@/components/layout/Footer";
 import { ArrowLeft } from "lucide-react";
 import { createMetadata } from "@/lib/seo";
 
@@ -119,7 +118,6 @@ export default async function PostPage({
           </div>
         </article>
       </main>
-      <Footer />
     </>
   );
 }

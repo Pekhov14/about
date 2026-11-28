@@ -1,7 +1,6 @@
 "use client";
 
-import { Footer } from "@/components/layout/Footer";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 export default function Work() {
     const workData = [
@@ -70,7 +69,7 @@ export default function Work() {
         <>
             <main className="min-h-screen bg-[var(--site-bg)] text-[var(--site-text)] px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
                 <div className="mx-auto max-w-5xl">
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
@@ -82,11 +81,11 @@ export default function Work() {
                         <p className="mt-4 max-w-2xl text-sm leading-7 text-[var(--site-muted)] sm:text-base">
                             Companies and web studios I have worked with
                         </p>
-                    </motion.div>
+                    </m.div>
 
                     <div className="space-y-6">
                         {workData.map((work, workIndex) => (
-                            <motion.article
+                            <m.article
                                 key={workIndex}
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
@@ -118,12 +117,11 @@ export default function Work() {
                                         </div>
                                     ))}
                                 </div>
-                            </motion.article>
+                            </m.article>
                         ))}
                     </div>
                 </div>
             </main>
-            <Footer />
         </>
     );
 }

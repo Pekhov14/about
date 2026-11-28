@@ -1,7 +1,8 @@
 'use client'
 
+import 'devicon/devicon.min.css'
 import Image from 'next/image'
-import {motion} from 'framer-motion'
+import {m} from 'framer-motion'
 import {Braces, Database, ShoppingCart} from 'lucide-react'
 
 type Tool = {
@@ -97,7 +98,7 @@ const UsedTools = () => {
 
                 <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
                     {groups.map((group, groupIndex) => (
-                        <motion.article
+                        <m.article
                             key={group.title}
                             className="rounded-3xl border border-[var(--site-border)] bg-[var(--site-card)] p-5"
                             initial={{opacity: 0, scale: 0.96}}
@@ -128,7 +129,7 @@ const UsedTools = () => {
                                     </div>
                                 ))}
                             </div>
-                        </motion.article>
+                        </m.article>
                     ))}
                 </div>
             </div>

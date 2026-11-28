@@ -1,22 +1,20 @@
-"use client";
-
-import React, {useState, useEffect} from "react";
+import React from "react";
 import {Logo} from "@/components/ui/Logo";
-import moment from "moment";
+import lastUpdatedData from "@/public/last-updated.json";
+
+const lastUpdated = new Intl.DateTimeFormat('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZoneName: 'short',
+}).format(new Date(
+    lastUpdatedData.lastUpdated.replace(' ', 'T').replace(/ ([+-]\d{4})$/, '$1')
+));
 
 const Footer = () => {
     const currentYear = new Date().getFullYear();
-    const [lastUpdated, setLastUpdated] = useState('');
-
-    useEffect(() => {
-        fetch('/last-updated.json')
-            .then(response => response.json())
-            .then(data => {
-                const formattedDate = moment(data.lastUpdated, "YYYY-MM-DD HH:mm:ss Z").format("MMMM DD, YYYY, hh:mm A z");
-                setLastUpdated(formattedDate);
-            })
-            .catch(() => {});
-    }, []);
 
     return (
         <footer className="section-footer px-4 sm:px-6 py-6">
@@ -30,11 +28,9 @@ const Footer = () => {
                         <div>Made with love and Green Teas ❤️</div>
                     </div>
                 </div>
-                {lastUpdated ? (
-                    <div className="text-xs text-[var(--site-muted)] text-center sm:text-right">
-                        Last updated: {lastUpdated} EEST
-                    </div>
-                ) : null}
+                <div className="text-xs text-[var(--site-muted)] text-center sm:text-right">
+                    Last updated: {lastUpdated}
+                </div>
             </div>
         </footer>
     )
