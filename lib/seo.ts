@@ -7,7 +7,7 @@ const configuredUrl =
 export const siteUrl = `${new URL(configuredUrl).origin}/`
 export const siteName = 'Anthony Pekhov'
 export const defaultOgImage = '/assets/img/og-card.png'
-export const ogImageSize = { width: 690, height: 362 }
+export const ogImageSize = { width: 1733, height: 907 }
 
 type CreateMetadataOptions = {
   title: string
@@ -38,6 +38,7 @@ export function createMetadata({
       description,
       url: pageUrl,
       siteName,
+      locale: 'en_US',
       type: 'website',
       images: [
         {

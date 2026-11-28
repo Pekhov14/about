@@ -40,8 +40,7 @@ export default function RootLayout({ children }) {
               </div>
             </Providers>
             <Analytics />
-            <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png"/>
-            <link rel="shortcut icon" href="/favicon.ico"/>
+            <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png"/>
             <link rel="msapplication-TileImage" href="/assets/img/apple-touch-icon.png"/>
             </body>
             </html>
