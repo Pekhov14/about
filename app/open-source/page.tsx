@@ -41,7 +41,7 @@ const myProjects = [
             },
         ],
         tags: ["library", "php", "cache"],
-        description: "An immutable Time To Live value object for the cache and other places where you need to specify a time rather than a magic value. This my code from PR to yii/cache but like, a lib for other frameworks.",
+        description: "An immutable Time To Live value object for the cache and other places where you need to specify a time rather than a magic value. Extracted from my yiisoft/cache PR as a standalone library for other PHP projects.",
     },
     {
         id: 2,
@@ -202,9 +202,6 @@ export default function OpenSourcePage() {
                         <h1 className="text-4xl font-bold leading-[0.95] tracking-[-0.05em] sm:text-5xl md:text-6xl">
                             Open Source Contributions
                         </h1>
-                        <p className="mt-4 max-w-2xl text-sm leading-7 text-[var(--site-muted)] sm:text-base">
-                            My journey in contributing to the open source community
-                        </p>
                     </div>
 
                     <div className="w-full overflow-x-auto rounded-2xl border border-[var(--site-border)] bg-[var(--site-panel)] shadow-sm">
@@ -259,9 +256,6 @@ export default function OpenSourcePage() {
                         <h2 className="text-3xl font-bold leading-[0.95] tracking-[-0.04em] sm:text-4xl text-[var(--site-text)]">
                             Personal Projects
                         </h2>
-                        <p className="mt-3 max-w-2xl text-sm leading-7 text-[var(--site-muted)] sm:text-base">
-                            A collection of open source packages and small tools I build and maintain.
-                        </p>
                     </div>
 
                     {renderProjects(myProjects)}
@@ -271,7 +265,7 @@ export default function OpenSourcePage() {
                             Just for fun
                         </h2>
                         <p className="mt-3 max-w-2xl text-sm leading-7 text-[var(--site-muted)] sm:text-base">
-                            Small utilities I made mostly for myself.
+                            Tools I wrote to solve my own repetitive tasks.
                         </p>
                     </div>
 

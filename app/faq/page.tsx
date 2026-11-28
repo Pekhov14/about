@@ -18,11 +18,8 @@ export default function FAQPage() {
                     className="mb-14 max-w-3xl"
                 >
                     <h1 className="text-4xl font-bold leading-[0.95] tracking-[-0.05em] sm:text-5xl md:text-6xl">
-                        Questions, answered plainly.
+                        Before we talk.
                     </h1>
-                    <p className="mt-5 max-w-2xl text-sm leading-7 text-[var(--site-muted)] sm:text-base">
-                        A few things people usually ask before an interview or collaboration.
-                    </p>
                 </m.div>
 
                 <div className="space-y-12">
@@ -88,7 +85,7 @@ export default function FAQPage() {
                 >
                     <p className="text-base font-medium text-[var(--site-text)]">Still have a question?</p>
                     <p className="mt-2 max-w-2xl text-sm leading-7 text-[var(--site-muted)] sm:text-base">
-                        Send me a message — I&apos;m happy to clarify anything about my experience, process, or availability.
+                        Send me a message with the question, no formality needed.
                     </p>
                 </m.div>
             </div>

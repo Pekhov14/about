@@ -12,7 +12,7 @@ const Contacts = () => {
             icon: <FaTelegram className="h-5 w-5" />,
         },
         {
-            title: <a href='https://www.linkedin.com/in/anton-pekhov/' className="hover:text-[var(--site-accent)] transition-colors">Linkedin</a>,
+            title: <a href='https://www.linkedin.com/in/anton-pekhov/' className="hover:text-[var(--site-accent)] transition-colors">LinkedIn</a>,
             description: "/in/anton-pekhov",
             header: '',
             icon: <FaLinkedin className="h-5 w-5" />,
@@ -49,7 +49,7 @@ const Contacts = () => {
                         Contacts
                     </h2>
                     <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-[var(--site-muted)] sm:text-base">
-                        Open to remote opportunities, collaborations, and interesting backend projects.
+                        Remote PHP/Symfony projects: integrations, internal tools and backends for eCommerce, CMS and CRM.
                     </p>
                 </div>
 

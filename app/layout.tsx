@@ -15,7 +15,7 @@ const almarai = Almarai({
 });
 
 const title = 'Anthony Pekhov — Backend Developer (PHP / Symfony)';
-const description = 'Hello, it\'s Anthony. 👋 I\'m a software developer with a focus on backend development. I usually use PHP (OpenCart, Symfony) and do a bit of frontend work in JS (React).';
+const description = 'Backend developer (PHP / Symfony). eCommerce, integrations, reporting dashboards and admin tools.';
 
 export const metadata: Metadata = createMetadata({
     title,

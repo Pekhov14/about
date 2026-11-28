@@ -122,7 +122,7 @@ const MenuContent = () => {
                         <Logo/>
                         <div className="leading-tight">
                             <p className="font-bold text-[var(--site-text)] text-sm sm:text-base">Anthony Pekhov</p>
-                            <p className="text-[var(--site-muted)] text-xs sm:text-sm">Software developer</p>
+                            <p className="text-[var(--site-muted)] text-xs sm:text-sm">Backend Developer (PHP / Symfony)</p>
                         </div>
                     </Link>
 

@@ -35,7 +35,7 @@ export default function Cv() {
                                     />
                                 </div>
                                 <h2 className="text-2xl font-bold text-[var(--site-text)]">Anthony Pekhov</h2>
-                                <p className="text-[var(--site-muted)]">Software developer</p>
+                                <p className="text-[var(--site-muted)]">Backend Developer (PHP / Symfony)</p>
                             </div>
 
                             <div>
@@ -60,11 +60,11 @@ export default function Cv() {
                             <div className="mt-8">
                                 <h3 className="mb-2 text-xl font-semibold text-[var(--site-text)]">Toolbox</h3>
                                 <ul className="list-inside list-disc space-y-1 text-sm text-[var(--site-muted)]">
-                                    <li>PHP, JS, SQL, HTML, CSS</li>
-                                    <li>MySQL, PostgreSql, Redis</li>
-                                    <li>Composer, Npm, Vite</li>
-                                    <li>Nginx, GIT, Docker</li>
-                                    <li>Opencart, Symfony, Doctrine</li>
+                                    <li>PHP, JavaScript, SQL, HTML, CSS</li>
+                                    <li>MySQL, PostgreSQL, Redis</li>
+                                    <li>Composer, npm, Vite</li>
+                                    <li>Nginx, Git, Docker</li>
+                                    <li>OpenCart, Symfony, Doctrine</li>
                                 </ul>
                             </div>
 
@@ -90,34 +90,34 @@ export default function Cv() {
                                 <div className="mb-5">
                                     <h4 className="text-lg font-medium text-[var(--site-text)]">👨‍💻 Small price</h4>
                                     <p className="text-[var(--site-muted)]">Full Stack Developer | <span className="text-sm">December 2024 - December 2025</span></p>
-                                    <p className="mt-1 text-[var(--site-muted)]">Created a centralized dashboard to replace manual spreadsheets and provide real-time marketing insights.</p>
+                                    <p className="mt-1 text-[var(--site-muted)]">Built a Symfony + React dashboard to replace manual marketing spreadsheets.</p>
                                     <ul className="mt-2 list-inside list-disc space-y-1 text-sm text-[var(--site-muted)]">
-                                        <li>Eliminated manual work with automated performance calculations</li>
-                                        <li>Connected entire marketing stack (ads, e-commerce, CRM, finance)</li>
-                                        <li>Provided executive-ready reports with automated expense tracking</li>
+                                        <li>Connected ad platforms (Facebook, Google, TikTok), Tilda/WooCommerce orders, Voiptime CRM and Finmap</li>
+                                        <li>Automated ad-effectiveness calculations and Excel export</li>
+                                        <li>Added role-based access and in-app + Telegram notifications</li>
                                     </ul>
                                 </div>
 
                                 <div className="mb-5">
                                     <h4 className="text-lg font-medium text-[var(--site-text)]">👨‍💻 Corefy</h4>
                                     <p className="text-[var(--site-muted)]">Backend Developer | <span className="text-sm">May 2023 - July 2023</span></p>
-                                    <p className="mt-1 text-[var(--site-muted)]">Contributed to a payment orchestration platform.</p>
+                                    <p className="mt-1 text-[var(--site-muted)]">Backend developer on a payment orchestration platform.</p>
                                     <ul className="mt-2 list-inside list-disc space-y-1 text-sm text-[var(--site-muted)]">
-                                        <li>Integrated payment provider connectors</li>
-                                        <li>Resolved bugs and implemented logic patches using ELK stack for log analysis</li>
-                                        <li>Improved system stability by troubleshooting issues reported through Sentry</li>
+                                        <li>Worked on payment provider connectors</li>
+                                        <li>Investigated issues in ELK logs and implemented logic patches</li>
+                                        <li>Fixed bugs reported in Sentry</li>
                                     </ul>
                                 </div>
 
                                 <div className="mb-5">
                                     <h4 className="text-lg font-medium text-[var(--site-text)]">👨‍💻 Stellium <span className="text-xs text-[var(--site-muted)]">(Local Web Studio)</span></h4>
                                     <p className="text-[var(--site-muted)]">Full Stack Developer | <span className="text-sm">July 2020 - April 2023 (~2 years 10 months)</span></p>
-                                    <p className="mt-1 text-[var(--site-muted)]">Full-cycle web development with focus on e-commerce and business systems.</p>
+                                    <p className="mt-1 text-[var(--site-muted)]">Built and supported OpenCart stores and a Symfony + React CRM.</p>
                                     <ul className="mt-2 list-inside list-disc space-y-1 text-sm text-[var(--site-muted)]">
-                                        <li>E-commerce development on OpenCart: performance optimization, SEO, client features</li>
-                                        <li>CRM system development with Symfony 5 and React/TypeScript</li>
-                                        <li>Speed optimization (caching, asset compression, SQL tuning)</li>
-                                        <li>REST API development and system integrations</li>
+                                        <li>OpenCart: performance optimization, SEO and client features</li>
+                                        <li>CRM with Symfony 5 and React/TypeScript</li>
+                                        <li>REST API and system integrations</li>
+                                        <li>Caching, asset compression and SQL tuning</li>
                                     </ul>
                                 </div>
                             </div>

@@ -31,18 +31,18 @@ const About = () => {
                         className="relative overflow-hidden rounded-[2rem] border border-[var(--site-border)] bg-[var(--site-panel)] p-7 sm:p-9 lg:p-10 shadow-sm"
                     >
                         <p className="max-w-2xl text-lg leading-8 text-[var(--site-text)] sm:text-xl sm:leading-9">
-                            I&apos;m a software developer focused mostly on backend work. I build practical products, integrations,
-                            and systems that feel simple on the outside.
+                            I&apos;m a software developer focused mostly on backend work. I work with PHP and Symfony on eCommerce
+                            projects and internal tools — integrations, reporting dashboards and admin panels. Day to day I write
+                            backend features, connect external APIs, tune queries and cache, and support deployments.
                         </p>
 
                         <div className="mt-8 space-y-4 text-sm leading-7 text-[var(--site-muted)] sm:text-base">
                             <p>
-                                I usually work with PHP, Symfony, and OpenCart, with some React when the interface needs it.
-                                My day-to-day includes backend features, eCommerce flows, admin tools, integrations, and analytics data flows.
+                                Most of that work is eCommerce or internal tooling: backend features, admin panels,
+                                integrations and analytics data flows. When the interface needs it, I use React.
                             </p>
                             <p>
                                 Sometimes I also work with other frameworks like Laravel or Yii, and languages like Go.
-                                I like taking messy parts of a product and making them clearer, faster, and easier to maintain.
                             </p>
                         </div>
                     </m.div>

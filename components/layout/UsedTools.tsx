@@ -12,10 +12,9 @@ type Tool = {
     lucide?: 'database' | 'braces'
 }
 
-const groups: {title: string; note: string; tools: Tool[]}[] = [
+const groups: {title: string; tools: Tool[]}[] = [
     {
         title: 'Languages',
-        note: 'The basics I use most often.',
         tools: [
             {name: 'PHP', devicon: 'devicon-php-plain colored'},
             {name: 'JavaScript', devicon: 'devicon-javascript-plain colored'},
@@ -25,7 +24,6 @@ const groups: {title: string; note: string; tools: Tool[]}[] = [
     },
     {
         title: 'Frameworks',
-        note: 'Project structure, commerce, and UI work.',
         tools: [
             {name: 'Symfony', devicon: 'devicon-symfony-original'},
             {name: 'OpenCart', icon: '/assets/img/opencart.png'},
@@ -35,24 +33,22 @@ const groups: {title: string; note: string; tools: Tool[]}[] = [
     },
     {
         title: 'Infrastructure',
-        note: 'Local setup, deployment, and server pieces.',
         tools: [
             {name: 'Git', devicon: 'devicon-git-plain colored'},
             {name: 'Docker', devicon: 'devicon-docker-plain colored'},
             {name: 'Nginx', devicon: 'devicon-nginx-original colored'},
-            {name: 'Composer / NPM', devicon: 'devicon-composer-line colored'},
-            {name: 'CI/CD (Deployer / Github actions)', devicon: 'devicon-githubactions-plain colored'},
+            {name: 'Composer / npm', devicon: 'devicon-composer-line colored'},
+            {name: 'CI/CD (Deployer / GitHub Actions)', devicon: 'devicon-githubactions-plain colored'},
             {name: 'AWS (Lambda / S3)', devicon: 'devicon-amazonwebservices-plain-wordmark colored'},
         ],
     },
     {
         title: 'Data',
-        note: 'Storage, queries, cache, and practical data fixes.',
         tools: [
             {name: 'MySQL / MariaDB', devicon: 'devicon-mariadb-original colored'},
             {name: 'PostgreSQL', devicon: 'devicon-postgresql-plain colored'},
             {name: 'Redis (cache / queue / lock)', devicon: 'devicon-redis-plain colored'},
-            {name: 'ElasticSearch', devicon: 'devicon-elasticsearch-plain colored'},
+            {name: 'Elasticsearch', devicon: 'devicon-elasticsearch-plain colored'},
         ],
     },
 ]
@@ -101,7 +97,6 @@ const UsedTools = () => {
                         >
                             <div className="mb-8">
                                 <h3 className="text-2xl font-bold tracking-[-0.04em]">{group.title}</h3>
-                                <p className="mt-2 min-h-12 text-sm leading-6 text-[var(--site-muted)]">{group.note}</p>
                             </div>
 
                             <div className="space-y-2">

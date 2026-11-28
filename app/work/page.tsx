@@ -10,31 +10,18 @@ export default function Work() {
             positions: [
                 {
                     title: 'Full Stack Developer (Symfony + React)',
-                    description: 'Automating Marketing Analytics: From Spreadsheet Chaos to an Intelligent Data Hub\n' +
-                        'I successfully migrated a business from cumbersome and error-prone Google Sheets to a centralized web application with a robust database, transforming their marketing analytics from a manual chore into a strategic advantage.\n' +
+                    description: 'Marketing dashboard instead of Google Sheets\n' +
+                        'The marketing team tracked ads, orders, calls and expenses in several Google Sheets. ' +
+                        'I built one Symfony + React dashboard that pulls data from ads, orders, CRM and finance, ' +
+                        'calculates ad effectiveness, exports Excel reports and sends alerts.\n' +
                         '\n' +
-                        'Here’s what was delivered:\n' +
+                        'Connected ad platforms (Facebook, Google, TikTok), Tilda/WooCommerce orders, Voiptime CRM and Finmap.\n' +
+                        'Automated ad-effectiveness formulas and Excel export.\n' +
+                        'Added role-based access and in-app + Telegram notifications.\n' +
+                        'Manual sheet updates were replaced by one dashboard; reports and expense tracking are generated automatically.\n' +
                         '\n' +
-                        'A Single Source of Truth: Engineered seamless integrations with all key platforms:\n' +
-                        '\n' +
-                        'Advertising: Facebook Ads, Google Ads, TikTok.\n' +
-                        '\n' +
-                        'Websites & E-commerce: Tilda (via webhook and file import) and WP/WooCommerce for order data.\n' +
-                        '\n' +
-                        'CRM: Voiptime for call tracking and order attribution.\n' +
-                        '\n' +
-                        'Finance: Finmap for automatic cost reporting.\n' +
-                        '\n' +
-                        'Instant Calculations & Insights: The application automatically processes data using custom formulas to calculate advertising effectiveness, saving countless hours of manual work and providing real-time insights.\n' +
-                        '\n' +
-                        'Automated Reporting & Export: The system aggregates all data into unified, easy-to-read reports. Users can quickly view performance and download any data set to Excel for further analysis with a single click.\n' +
-                        '\n' +
-                        'Smart Permissions & Notifications:\n' +
-                        '\n' +
-                        'A flexible user role system ensures each team member sees only the data relevant to them.\n' +
-                        '\n' +
-                        'Convenient in-app and Telegram notifications keep the team informed about system status and critical events in real-time.',
-                    technologies: ['PHP 8.4', 'Symfony 7.2', 'API-Platform 4', 'React 18', 'React-admin 5', 'Redis 7 (cache & queue)', 'MariaDb 10', 'Docker', 'CI/CD'],
+                        'Stack: PHP 8.4, Symfony 7.2, API Platform 4, React 18, React-admin 5, Redis 7 (cache & queue), MariaDB 10, Docker, CI/CD.',
+                    technologies: ['PHP 8.4', 'Symfony 7.4', 'API Platform 4', 'React 18', 'React-admin 5', 'Redis 7 (cache & queue)', 'MariaDB 10', 'Docker', 'CI/CD'],
                 },
             ],
         },
@@ -44,25 +31,28 @@ export default function Work() {
             positions: [
                 {
                     title: 'Backend Developer',
-                    description: 'Contributed to a payment orchestration platform. ' +
-                        'Integrated payment provider connectors. ' +
-                        'Resolved bugs and implemented logic patches using ELK stack for log analysis. ' +
-                        'Improved system stability by troubleshooting issues reported through Sentry.',
-                    technologies: ['Symfony5', 'Postgresql', 'ELK', 'Sentry'],
+                    description: 'Backend developer on a payment orchestration platform. ' +
+                        'Worked on provider connectors, investigated issues in ELK logs and fixed bugs reported in Sentry.\n' +
+                        '\n' +
+                        'Stack: Symfony 5, PostgreSQL, ELK, Sentry.',
+                    technologies: ['Symfony 5', 'PostgreSQL', 'ELK', 'Sentry'],
                 },
             ],
         },
         {
-            "company": "Stellium (Local Web Studio)",
-            "date": "July 2020 - April 2023 (~2 years 10 months)",
-            "positions": [
+            company: 'Stellium (Local Web Studio)',
+            date: 'July 2020 - April 2023 (~2 years 10 months)',
+            positions: [
                 {
-                    "title": "Full Stack Developer",
-                    "description": "Full-cycle web development with focus on e-commerce and business systems. Developed CRM system using Symfony 5 and React/TypeScript. E-commerce development on OpenCart with performance optimization, SEO implementation, and client features.",
-                    "technologies": ["PHP", "JavaScript", "Symfony5", "React", "TypeScript", "Opencart", "PostgreSQL", "Redis", "MySQL"]
-                }
-            ]
-        }
+                    title: 'Full Stack Developer',
+                    description: 'Built and supported OpenCart stores and a Symfony + React CRM. ' +
+                        'Work included REST API, caching, asset compression, SQL tuning, SEO and client features.\n' +
+                        '\n' +
+                        'Stack: PHP, JavaScript/TypeScript, Symfony 5, React, OpenCart, PostgreSQL, Redis, MySQL.',
+                    technologies: ['PHP', 'JavaScript', 'TypeScript', 'Symfony 5', 'React', 'OpenCart', 'PostgreSQL', 'Redis', 'MySQL'],
+                },
+            ],
+        },
     ];
 
     return (
