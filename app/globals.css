@@ -10,7 +10,7 @@
     --site-panel: #fffaf0;
     --site-card: #eee7d8;
     --site-text: #151515;
-    --site-muted: rgba(21, 21, 21, 0.62);
+    --site-muted: rgba(21, 21, 21, 0.72);
     --site-border: rgba(21, 21, 21, 0.12);
     --site-accent: #4d3f2a;
 
@@ -42,7 +42,7 @@
     --site-panel: #101010;
     --site-card: #171717;
     --site-text: #E1E0CC;
-    --site-muted: rgba(222, 219, 200, 0.62);
+    --site-muted: rgba(222, 219, 200, 0.72);
     --site-border: rgba(222, 219, 200, 0.12);
     --site-accent: #DEDBC8;
 
@@ -518,9 +518,34 @@ img {
 }
 
 .text-last-updated {
-    opacity: .5;
+    opacity: .75;
     letter-spacing: .2px;
     font-size: 12px;
     font-weight: 300;
     line-height: 20px;
+}
+
+.text-under-copyright {
+    opacity: .75;
+}
+
+/* Visible keyboard focus for every interactive element. */
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--site-accent);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

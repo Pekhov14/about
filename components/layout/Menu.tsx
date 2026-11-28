@@ -27,6 +27,9 @@ const Menu = () => {
         {name: t.nav.contacts, route: '/#contacts'},
     ];
 
+    // The inline script in the root layout already applies the saved theme before
+    // first paint. Don't write theme attributes here on mount: the initial state
+    // is 'dark', which would briefly override a light theme during hydration.
     useEffect(() => {
         const savedTheme = window.localStorage.getItem('theme');
         const preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -35,15 +38,22 @@ const Menu = () => {
     }, []);
 
     useEffect(() => {
-        document.documentElement.dataset.theme = theme;
-        document.documentElement.classList.toggle('dark', theme === 'dark');
-    }, [theme]);
-
-    useEffect(() => {
         setMobileMenuOpen(false);
         setLangOpenMobile(false);
         setLangOpenDesktop(false);
     }, [pathname]);
+
+    useEffect(() => {
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                setMobileMenuOpen(false);
+                setLangOpenMobile(false);
+                setLangOpenDesktop(false);
+            }
+        };
+        window.addEventListener('keydown', onKeyDown);
+        return () => window.removeEventListener('keydown', onKeyDown);
+    }, []);
 
     const toggleTheme = () => {
         const nextTheme = theme === 'dark' ? 'light' : 'dark';
@@ -58,7 +68,11 @@ const Menu = () => {
         return pathname === route;
     };
 
-    const LanguagePicker = ({ mobile = false }: { mobile?: boolean }) => (
+    const LanguagePicker = ({ mobile = false }: { mobile?: boolean }) => {
+        const isOpen = mobile ? langOpenMobile : langOpenDesktop;
+        const pickerId = mobile ? 'language-menu-mobile' : 'language-menu-desktop';
+
+        return (
         <div className="relative">
             <button
                 type="button"
@@ -67,12 +81,15 @@ const Menu = () => {
                     ? "flex flex-col items-center justify-center gap-1 text-[var(--site-text)]"
                     : "inline-flex items-center gap-2 rounded-full border border-[var(--site-border)] bg-[var(--site-panel)] px-3 py-1.5 text-sm font-medium text-[var(--site-text)] hover:bg-[var(--site-card)] transition-colors"}
                 aria-label={t.ui.language}
+                aria-haspopup="true"
+                aria-expanded={isOpen}
+                aria-controls={pickerId}
             >
                 <Languages className={mobile ? "h-5 w-5" : "h-4 w-4"} aria-hidden="true" />
-                <span className={mobile ? "text-[10px] font-medium" : ""}>{localeNames[locale]}</span>
+                <span className={mobile ? "text-xs font-medium" : ""}>{localeNames[locale]}</span>
             </button>
-            {(mobile ? langOpenMobile : langOpenDesktop) && (
-                <div className={mobile
+            {isOpen && (
+                <div id={pickerId} className={mobile
                     ? "absolute bottom-14 left-1/2 -translate-x-1/2 min-w-[120px] rounded-xl border border-[var(--site-border)] bg-[var(--site-panel)] p-1 shadow-lg"
                     : "absolute right-0 top-11 min-w-[140px] rounded-xl border border-[var(--site-border)] bg-[var(--site-panel)] p-1 shadow-lg z-50"}>
                     {locales.map((l) => (
@@ -88,7 +105,8 @@ const Menu = () => {
                 </div>
             )}
         </div>
-    );
+        )
+    };
 
     return (
         <>
@@ -136,16 +154,21 @@ const Menu = () => {
 
             {/* Mobile menu overlay */}
             {mobileMenuOpen && (
-                <div className="fixed inset-0 z-50 lg:hidden">
+                <div id="mobile-menu" className="fixed inset-0 z-50 lg:hidden">
                     <div className="absolute inset-0 bg-black/40" onClick={() => setMobileMenuOpen(false)} />
                     <div className="absolute inset-x-0 bottom-0 rounded-t-3xl border-t border-[var(--site-border)] bg-[var(--site-bg)] p-5 pb-28 shadow-2xl">
                         <div className="mb-4 flex items-center justify-between">
                             <p className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--site-muted)]">{t.ui.menu}</p>
-                            <button type="button" onClick={() => setMobileMenuOpen(false)} className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--site-border)] text-[var(--site-text)]">
-                                <X className="h-4 w-4" />
+                            <button
+                                type="button"
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--site-border)] text-[var(--site-text)]"
+                                aria-label={t.ui.closeMenu}
+                            >
+                                <X className="h-4 w-4" aria-hidden="true" />
                             </button>
                         </div>
-                        <nav className="grid gap-1">
+                        <nav aria-label={t.ui.menu} className="grid gap-1">
                             {menuItems.map((item) => (
                                 <Link
                                     key={item.route}
@@ -168,9 +191,11 @@ const Menu = () => {
                         type="button"
                         onClick={() => { setMobileMenuOpen(v => !v); setLangOpenMobile(false); }}
                         className="flex flex-col items-center justify-center gap-1 text-[var(--site-text)]"
+                        aria-expanded={mobileMenuOpen}
+                        aria-controls="mobile-menu"
                     >
                         <MenuIcon className="h-5 w-5" aria-hidden="true" />
-                        <span className="text-[10px] font-medium">{t.ui.menu}</span>
+                        <span className="text-xs font-medium">{t.ui.menu}</span>
                     </button>
                     <button
                         type="button"
@@ -178,7 +203,7 @@ const Menu = () => {
                         className="flex flex-col items-center justify-center gap-1 text-[var(--site-text)]"
                     >
                         {theme === 'dark' ? <Sun className="h-5 w-5" aria-hidden="true" /> : <Moon className="h-5 w-5" aria-hidden="true" />}
-                        <span className="text-[10px] font-medium">{t.ui.theme}</span>
+                        <span className="text-xs font-medium">{t.ui.theme}</span>
                     </button>
                     <div className="flex justify-center">
                         <LanguagePicker mobile />
