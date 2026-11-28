@@ -2,10 +2,10 @@ import './globals.css'
 import {Almarai} from 'next/font/google';
 import {Menu} from '@/components/layout/Menu';
 import {Footer} from '@/components/layout/Footer';
-import {Providers} from '@/components/Providers';
 import { Metadata } from 'next';
 import { Analytics } from "@vercel/analytics/next"
 import { createMetadata } from '@/lib/seo';
+import { AnimationProvider } from '@/components/AnimationProvider';
 
 const almarai = Almarai({
   subsets: ['latin'],
@@ -32,14 +32,15 @@ export default function RootLayout({ children }) {
                 __html: `(function(){try{var t=localStorage.getItem('theme');var d=(t==='light'||t==='dark')?t:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=d;if(d==='dark'){document.documentElement.classList.add('dark')}else{document.documentElement.classList.remove('dark')}var l=localStorage.getItem('locale');if(l==='en'||l==='ru'||l==='uk'){document.documentElement.lang=l}}catch(e){}})();`,
               }}
             />
-            <Providers>
+            <AnimationProvider>
               <Menu />
               <div className="pb-20 lg:pb-0">
                 {children}
                 <Footer />
               </div>
-            </Providers>
-            <Analytics />
+            </AnimationProvider>
+            {process.env.NODE_ENV === 'production' && <Analytics />}
+            <link rel="preconnect" href="https://va.vercel-scripts.com"/>
             <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png"/>
             <link rel="msapplication-TileImage" href="/assets/img/apple-touch-icon.png"/>
             </body>

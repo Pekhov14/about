@@ -1,5 +1,3 @@
-'use client'
-
 import { BentoGrid, BentoGridItem } from "../ui/bento-grid";
 import {FaTelegram, FaLinkedin, FaFilePdf, FaEnvelope} from "react-icons/fa";
 import {Download} from "lucide-react";

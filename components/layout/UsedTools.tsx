@@ -3,13 +3,13 @@
 import 'devicon/devicon.min.css'
 import Image from 'next/image'
 import {m} from 'framer-motion'
-import {Braces, Database, ShoppingCart} from 'lucide-react'
+import {Braces, Database} from 'lucide-react'
 
 type Tool = {
     name: string
     icon?: string
     devicon?: string
-    lucide?: 'database' | 'braces' | 'shopping-cart'
+    lucide?: 'database' | 'braces'
 }
 
 const groups: {title: string; note: string; tools: Tool[]}[] = [
@@ -28,7 +28,7 @@ const groups: {title: string; note: string; tools: Tool[]}[] = [
         note: 'Project structure, commerce, and UI work.',
         tools: [
             {name: 'Symfony', devicon: 'devicon-symfony-original'},
-            {name: 'OpenCart', lucide: 'shopping-cart'},
+            {name: 'OpenCart', icon: '/assets/img/opencart.png'},
             {name: 'Doctrine', devicon: 'devicon-doctrine-plain colored'},
             {name: 'React', devicon: 'devicon-react-original colored'},
         ],
@@ -70,10 +70,6 @@ const ToolIcon = ({tool}: {tool: Tool}) => {
         return <Braces className="h-5 w-5 text-[var(--site-muted)]" aria-hidden="true" />
     }
 
-    if (tool.lucide === 'shopping-cart') {
-        return <ShoppingCart className="h-5 w-5 text-[var(--site-muted)]" aria-hidden="true" />
-    }
-
     if (tool.icon) {
         return <Image src={tool.icon} alt="" width={28} height={28} className="h-5 w-5 object-contain" />
     }
@@ -91,9 +87,6 @@ const UsedTools = () => {
                     <h2 className="text-4xl font-bold leading-[0.95] tracking-[-0.05em] sm:text-5xl md:text-6xl">
                         Tools I use
                     </h2>
-                    <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-[var(--site-muted)] sm:text-base">
-                        Nothing exotic here
-                    </p>
                 </div>
 
                 <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">

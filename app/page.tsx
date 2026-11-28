@@ -1,5 +1,3 @@
-'use client'
-
 import {FirstScreen} from "@/components/layout/FirstScreen";
 import {About} from "@/components/layout/About";
 import {UsedTools} from "@/components/layout/UsedTools";

@@ -532,6 +532,11 @@ img {
     outline-offset: 3px;
 }
 
+/* Devicon's Composer glyph is black, which is invisible on the dark theme. */
+[data-theme='dark'] .devicon-composer-line.colored {
+    color: #fff;
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;

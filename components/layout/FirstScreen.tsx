@@ -2,10 +2,19 @@
 
 import {m} from 'framer-motion'
 import {Download, Github} from 'lucide-react'
-import Image from 'next/image'
+import {getImageProps} from 'next/image'
 
 const FirstScreen = () => {
     const tags = ['PHP', 'Symfony', 'OpenCart', 'React', 'SQL']
+    const heroImage = {
+        src: '/assets/img/tony.webp',
+        alt: 'Illustration of Anthony Pekhov',
+        fill: true,
+        sizes: '(max-width: 1024px) 100vw, 45vw',
+        className: 'object-contain object-bottom drop-shadow-[0_20px_50px_color-mix(in_srgb,var(--site-accent)_18%,transparent)]',
+    } as const
+    const {props: desktopImageProps} = getImageProps({...heroImage, loading: 'eager', fetchPriority: 'high'})
+    const {props: mobileImageProps} = getImageProps({...heroImage, loading: 'eager', fetchPriority: 'high'})
 
     return (
         <section className="relative overflow-x-clip bg-[var(--site-bg)] px-4 pt-16 pb-24 text-[var(--site-text)] sm:px-6 sm:pb-28 lg:px-8 lg:pb-[1.6rem]">
@@ -83,13 +92,11 @@ const FirstScreen = () => {
                     />
 
                     <div className="relative aspect-[4/5] w-full translate-y-2 sm:translate-y-4 lg:translate-y-6">
-                        <Image
-                            src="/assets/img/tony.webp"
-                            alt="Illustration of Anthony Pekhov"
-                            fill
-                            sizes="(max-width: 1024px) 100vw, 45vw"
-                            className="object-contain object-bottom drop-shadow-[0_20px_50px_color-mix(in_srgb,var(--site-accent)_18%,transparent)]"
-                        />
+                        <picture>
+                            <source media="(min-width: 1024px)" srcSet={desktopImageProps.srcSet}/>
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img {...mobileImageProps}/>
+                        </picture>
                     </div>
                 </m.div>
             </div>

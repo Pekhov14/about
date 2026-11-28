@@ -5,11 +5,11 @@ import Link from "next/link";
 import {usePathname} from 'next/navigation'
 import { Languages, Menu as MenuIcon, Moon, Sun, X } from "lucide-react";
 import {Logo} from "@/components/ui/Logo";
-import {useLocale, localeNames, type Locale} from "@/lib/i18n";
+import {LocaleProvider, useLocale, localeNames, type Locale} from "@/lib/i18n";
 
 const locales: Locale[] = ['en', 'ru', 'uk'];
 
-const Menu = () => {
+const MenuContent = () => {
     const [theme, setTheme] = useState<'light' | 'dark'>('dark');
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [langOpenMobile, setLangOpenMobile] = useState(false);
@@ -213,5 +213,11 @@ const Menu = () => {
         </>
     );
 };
+
+const Menu = () => (
+    <LocaleProvider>
+        <MenuContent />
+    </LocaleProvider>
+);
 
 export {Menu};
