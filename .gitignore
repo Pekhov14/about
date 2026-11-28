@@ -16,6 +16,9 @@ template-exp
 /.next/
 /out/
 
+# generated at build time by build.sh
+/public/last-updated.json
+
 # production
 /build
 

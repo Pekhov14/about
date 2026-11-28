@@ -7,7 +7,9 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "bash build.sh && next build",
+    "predev": "bash build.sh",
+    "build": "next build",
+    "prebuild": "bash build.sh",
     "start": "next start",
     "export": "next export",
     "lint": "eslint .",
