@@ -1,12 +1,10 @@
 import type { Config } from "tailwindcss"
-
-// ui.aceternity
-const {
-  default: flattenColorPalette,
-} = require("tailwindcss/lib/util/flattenColorPalette");
+import type { PluginAPI } from "tailwindcss/types/config"
+import flattenColorPalette from "tailwindcss/lib/util/flattenColorPalette"
 
 // nextui
-const {nextui} = require("@nextui-org/react");
+import {nextui} from "@nextui-org/react"
+import tailwindcssAnimate from "tailwindcss-animate"
 
 /** @type {import('tailwindcss').Config} */
 const config = {
@@ -93,17 +91,17 @@ const config = {
   },
   plugins: [
       addVariablesForColors,
-      require("tailwindcss-animate"),
+      tailwindcssAnimate,
       nextui(),
   ],
 } satisfies Config
 
 export default config
 
-function addVariablesForColors({ addBase, theme }: any) {
-  let allColors = flattenColorPalette(theme("colors"));
-  let newVars = Object.fromEntries(
-      Object.entries(allColors).map(([key, val]) => [`--${key}`, val])
+function addVariablesForColors({ addBase, theme }: PluginAPI) {
+  const allColors = flattenColorPalette(theme("colors"));
+  const newVars: Record<string, string> = Object.fromEntries(
+      Object.entries(allColors).map(([key, val]) => [`--${key}`, String(val)])
   );
 
   addBase({

@@ -1,22 +1,16 @@
-"use client";
-
-import React, {useState, useEffect} from "react";
+import React from "react";
 import {Logo} from "@/components/ui/Logo";
-import moment from "moment";
+import lastUpdatedData from "@/public/last-updated.json";
+import {formatLocaleDate, getDictionary, type Locale} from "@/lib/i18n";
 
-const Footer = () => {
+const lastUpdatedDate = new Date(
+    lastUpdatedData.lastUpdated.replace(' ', 'T').replace(/ ([+-]\d{4})$/, '$1')
+);
+
+const Footer = ({locale}: {locale: Locale}) => {
     const currentYear = new Date().getFullYear();
-    const [lastUpdated, setLastUpdated] = useState('');
-
-    useEffect(() => {
-        fetch('/last-updated.json')
-            .then(response => response.json())
-            .then(data => {
-                const formattedDate = moment(data.lastUpdated, "YYYY-MM-DD HH:mm:ss Z").format("MMMM DD, YYYY, hh:mm A z");
-                setLastUpdated(formattedDate);
-            })
-            .catch(() => {});
-    }, []);
+    const copy = getDictionary(locale).footer
+    const lastUpdated = formatLocaleDate(lastUpdatedDate, locale);
 
     return (
         <footer className="section-footer px-4 sm:px-6 py-6">
@@ -27,14 +21,12 @@ const Footer = () => {
                     </div>
                     <div className="text-sm text-[var(--site-muted)]">
                         <div className="font-medium text-[var(--site-text)]">© {currentYear} Anthony Pekhov</div>
-                        <div>Made with love and Green Teas ❤️</div>
+                        <div>{copy.madeWith}</div>
                     </div>
                 </div>
-                {lastUpdated ? (
-                    <div className="text-xs text-[var(--site-muted)] text-center sm:text-right">
-                        Last updated: {lastUpdated} EEST
-                    </div>
-                ) : null}
+                <div className="text-xs text-[var(--site-muted)] text-center sm:text-right">
+                    {copy.lastUpdated} {lastUpdated}
+                </div>
             </div>
         </footer>
     )

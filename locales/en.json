@@ -1,0 +1,109 @@
+{
+  "localeName": "English",
+  "role": "Backend Developer (PHP / Symfony)",
+  "meta": {
+    "ogLocale": "en_US",
+    "home": {"title": "Anthony Pekhov - Backend Developer (PHP / Symfony)", "description": "Backend developer (PHP / Symfony). eCommerce, integrations, reporting dashboards and admin tools.", "ogImageAlt": "Anthony Pekhov - backend developer"},
+    "work": {"title": "Work experience - Anthony Pekhov (PHP, Symfony)", "description": "Backend and full stack experience: Symfony, OpenCart, React, integrations and marketing analytics."},
+    "cv": {"title": "CV - Anthony Pekhov (Backend Developer)", "description": "Resume and skills of Anthony Pekhov: PHP, Symfony, OpenCart, React, SQL and experience with integrations."},
+    "faq": {"title": "F.A.Q - Anthony Pekhov", "description": "Answers about the interview process, work format, tech stack and collaboration with Anthony Pekhov."},
+    "openSource": {"title": "Open source - Anthony Pekhov", "description": "PHP libraries from elephant-php, open source pull requests and small macOS utilities by Anthony Pekhov."},
+    "posts": {"title": "Posts - Anthony Pekhov", "description": "Notes on backend development, tools, and things learned along the way."},
+    "post": {"titleSuffix": "- Anthony Pekhov", "notFoundTitle": "Post not found - Anthony Pekhov", "notFoundDescription": "The requested post could not be found."},
+    "notFound": {"title": "Page not found - Anthony Pekhov", "description": "The page you are looking for does not exist or has moved."}
+  },
+  "nav": {"about":"About","work":"Work","resume":"Resume","faq":"F.A.Q","openSource":"Open source","posts":"Posts","contacts":"Contacts"},
+  "ui": {
+    "menu":"Menu","theme":"Theme","language":"Language","light":"Light","dark":"Dark","closeMenu":"Close menu","closeLanguage":"Close language picker","headerRole":"Software developer",
+    "switchToLight":"Switch to light theme","switchToDark":"Switch to dark theme","logoAlt":"Anthony Pekhov logo",
+    "localeNames":{"en":"EN","ru":"RU","uk":"UK"},
+    "languageNames":{"en":"English","ru":"Русский","uk":"Українська"}
+  },
+  "home": {
+    "hero": {"name":"Anthony Pekhov","downloadCv":"Download CV","github":"GitHub","imageAlt":"Illustration of Anthony Pekhov","tags":["PHP","Symfony","OpenCart","React","SQL"]},
+    "about": {"eyebrow":"About","heading":"who I`m?","lead":"I'm a software developer focused mostly on backend work. I work with PHP and Symfony on eCommerce projects and internal tools - integrations, reporting dashboards and admin panels. Day to day I write backend features, connect external APIs, tune queries and cache, and support deployments.","body1":"Most of that work is eCommerce or internal tooling: backend features, admin panels, integrations and analytics data flows. When the interface needs it, I use React.","body2":"Sometimes I also work with other frameworks like Laravel or Yii, and languages like Go. I prefer clear requirements, small PRs and boring, predictable deployments.","imageAlt":"Anthony Pekhov photo","windowLabel":"anthony.jpeg"},
+    "tools": {"heading":"Tools I use","groupTitles":["Languages","Frameworks","Infrastructure","Data"]},
+    "contacts": {"heading":"Contacts","subtitle":"Remote PHP/Symfony projects: integrations, internal tools and backends for eCommerce, CMS and CRM.","telegram":"Telegram","linkedin":"LinkedIn","resume":"Resume (PDF)","downloadCv":"Download CV","email":"Email"}
+  },
+  "work": {
+    "heading":"Work experience","subtitle":"Companies and web studios I have worked with",
+    "jobs":[
+      {"company":"Small price (project)","date":"December 2024 - December 2025 (1 year + support)","title":"Full Stack Developer (Symfony + React)","description":"Marketing dashboard instead of Google Sheets\nThe marketing team tracked ads, orders, and expenses in several Google Sheets. I built one Symfony + React dashboard that pulls data from ads, orders, CRM and finance, calculates ad effectiveness, exports Excel reports and sends alerts.\n\nConnected ad platforms (Facebook, Google, TikTok), Tilda/WooCommerce orders, Voiptime CRM and Finmap.\nAutomated ad-effectiveness formulas and Excel export.\nAdded role-based access and in-app + Telegram notifications.\nManual sheet updates were replaced by one dashboard; reports and expense tracking are generated automatically.\n\nStack: PHP 8.4, Symfony 7.4, API Platform 4, React 18, React-admin 5, Redis 7 (cache & queue), MariaDB 10, Docker, CI/CD.","technologies":["PHP 8.4","Symfony 7.2","API Platform 4","React 18","React-admin 5","Redis 7 (cache & queue)","MariaDB 10","Docker","CI/CD"]},
+      {"company":"Corefy","date":"May 2023 - July 2023 (3 months)","title":"Backend Developer","description":"Backend developer on a payment orchestration platform. Worked on provider connectors, investigated issues in ELK logs and fixed bugs reported in Sentry.\n\nStack: Symfony 5, PostgreSQL, ELK, Sentry.","technologies":["Symfony 5","PostgreSQL","ELK","Sentry"]},
+      {"company":"Stellium (Local Web Studio)","date":"July 2020 - April 2023 (~2 years 10 months)","title":"Full Stack Developer","description":"Built and supported OpenCart stores and a Symfony + React CRM. Work included REST API, caching, asset compression, SQL tuning, SEO and client features.\n\nStack: PHP, JavaScript/TypeScript, Symfony 5, React, OpenCart, PostgreSQL, Redis, MySQL.","technologies":["PHP","JavaScript","TypeScript","Symfony 5","React","OpenCart","PostgreSQL","Redis","MySQL"]}
+    ]
+  },
+  "cv": {
+    "heading":"Anthony Pekhov CV","name":"Anthony Pekhov","photoAlt":"Pekhov Anton php developer","role":"Backend Developer (PHP / Symfony)","contacts":"Contacts","telegram":"Telegram:","mySite":"My site:","languages":"Languages","languageNames":{"en":"English","ru":"Russian","uk":"Ukrainian"},"englishNote":"dailies & docs","toolbox":"Toolbox","toolboxItems":["PHP, JavaScript, SQL, HTML, CSS","MySQL, PostgreSQL, Redis","Composer, Npm, Vite","Nginx, Git, Docker","OpenCart, Symfony, Doctrine"],"education":"Education","university":"National Aerospace University \"KHAI\"","degree":"Telecommunications and radio engineering.","years":"2017 - 2021","workExperience":"Work Experience","freelance":"Freelance","now":"Now","downloadCv":"Download CV",
+    "jobs":[
+      {"company":"Small price","roleDate":"Full Stack Developer | December 2024 - December 2025","summary":"Built a Symfony + React dashboard to replace manual marketing spreadsheets.","bullets":["Connected ad platforms (Facebook, Google, TikTok), Tilda/WooCommerce orders, Voiptime CRM and Finmap","Automated ad-effectiveness calculations and Excel export"]},
+      {"company":"Corefy","roleDate":"Backend Developer | May 2023 - July 2023","summary":"Backend developer on a payment orchestration platform.","bullets":["Worked on payment provider connectors","Investigated issues in ELK logs and implemented logic patches","Fixed bugs reported in Sentry"]},
+      {"company":"Stellium (Local Web Studio)","roleDate":"Full Stack Developer | July 2020 - April 2023 (~2 years 10 months)","summary":"Built and supported OpenCart stores and a Symfony + React CRM.","bullets":["OpenCart: performance optimization, SEO and client features","CRM with Symfony 5 and React/TypeScript","REST API and system integrations","Caching, asset compression and SQL tuning"]}
+    ]
+  },
+  "faq": {
+    "heading":"Before we talk.","subtitle":"Timezone, setup, English, test tasks - the practical stuff.","questionOne":"question","questionFew":"questions","questionMany":"questions","footerTitle":"Still have a question?","footerText":"Send me a message with the question - no formality needed.",
+    "categories":[
+      {"category":"Interview Process","questions":[{"question":"What is your preferred process for scheduling an interview?","answer":"A calendar invite with a meeting link works best. Please include the link in the invite description or email body."}]},
+      {"category":"Work Preferences","questions":[
+        {"question":"What work format works best for you right now?","answer":"Remote only for now. I'm UTC+2 and can overlap with European hours."},
+        {"question":"What is your stance on overtime work?","answer":"Short-term crunch is fine for a release or incident. I don't plan around constant overtime."},
+        {"question":"What do you value in a company beyond salary?","answer":"I care most about the stack, clear requirements and normal code review. Predictable hours matter more to me than abstract perks."},
+        {"question":"What is your time zone and working hours overlap?","answer":"UTC+2. I can shift my day for meetings with EU teams; we can settle the exact overlap on the first call."},
+        {"question":"What are your salary/rate expectations?","answer":"I'd rather discuss numbers after I know the role, stack and scope."}
+      ]},
+      {"category":"Technical Skills","questions":[
+        {"question":"What is your policy on technical assignments?","answer":"Fine with a small, time-boxed task and a written spec. I skip tasks that look like free development for a real product."},
+        {"question":"What areas of development interest you most right now?","answer":"Backend: APIs, integrations, data flows and admin tools. PHP/Symfony is my main stack; I'm also trying Go and Rust in small projects."},
+        {"question":"Are there any technologies you prefer to avoid?","answer":"I focus on backend development and prefer to avoid extensive HTML/CSS work or web scraping projects."},
+        {"question":"What is your development environment?","answer":"macOS, Apple M1, 16 GB RAM. Enough for Symfony, Docker, a local database and the browser at the same time."}
+      ]},
+      {"category":"Growth & Learning","questions":[
+        {"question":"What are your learning goals and career direction?","answer":"I'm deepening my backend skills and exploring Go and Rust through small personal projects. I'm most interested in practical integrations and business problems, not learning a language for its own sake."},
+        {"question":"How do you continuously improve your skills?","answer":"Mostly by building small things and reading docs/source. I use YouTube, DataCamp and Coursera when I need structured material."}
+      ]},
+      {"category":"Team & Culture","questions":[
+        {"question":"What team environment brings out your best work?","answer":"Clear tasks, code review, and the ability to ask a question without a ceremony. I need a normal engineering process, not a special culture."},
+        {"question":"What work behaviors do you find challenging?","answer":"Politics and religion at work, and vague tasks with no owner or acceptance criteria."}
+      ]},
+      {"category":"Personal","questions":[
+        {"question":"What would you consider your weaknesses?","answer":"I sometimes over-polish a solution. I've started defining scope and validating the approach before going deep."},
+        {"question":"What is your English proficiency level?","answer":"I read docs and write chat messages in English without issues. I can run a daily - done / doing / next - and discuss technical topics. Long spontaneous conversations are still harder for me."}
+      ]},
+      {"category":"Background","questions":[
+        {"question":"How did you start your programming journey?","answer":"It started in school when a teacher asked me to build a website for a competition. The first attempt wasn't easy, but HTML and CSS got me hooked.\n\nThe next year I won second place regionally. My teacher suggested PHP and JavaScript, and at university I mostly focused on PHP."},
+        {"question":"What is your educational background?","answer":"National Aerospace University - 'Kharkiv Aviation Institute', Telecommunications and Radio Engineering, 2017-2021."}
+      ]}
+    ]
+  },
+  "openSource": {
+    "heading":"Open Source Contributions","intro":"4 PHP libraries on Packagist under elephant-php, fmt for macOS, and 5 upstream PRs - 4 merged, 1 closed attempt.","viewPr":"View PR","personalHeading":"Personal Projects","personalIntro":"Four Packagist libraries under elephant-php: ttl, byte-size, duration and otp.","justForFunHeading":"Just for fun","justForFunIntro":"Tools I wrote to solve my own repetitive tasks.","columns":["Project","Link PR","PR status","Date","Description"],"statuses":{"merged":"Merged","closed":"Closed","open":"Open","draft":"Draft","pending":"Pending","failed":"Failed","approved":"Approved"},
+    "projectDescriptions":{
+      "elephant-php/ttl":"An immutable Time To Live value object for the cache and other places where you need to specify a time rather than a magic value. Extracted from my yiisoft/cache PR as a standalone library for other PHP projects.",
+      "elephant-php/byte-size":"A small PHP library for byte size conversion and formatting.",
+      "elephant-php/duration":"A small PHP library for representing elapsed time.",
+      "elephant-php/otp":"A small PHP library for generating one-time passwords and random verification codes.",
+      "fmt":"A small macOS menu bar app that adds configurable actions to the Finder context menu: create a file, copy path, name or extension, and open a folder in Terminal."
+    },
+    "prDescriptions":{
+      "Update dflydev/dot-access-configuration dependency":"Update dflydev/dot-access-configuration dependency",
+      "Attempt to replace code highlighting with a PHP solution on the PHP Foundation website":"Attempt to replace code highlighting with a PHP solution on the PHP Foundation website",
+      "Changed legacy dependency to symfony component":"Changed legacy dependency to symfony component",
+      "Implemented TTL (time-to-live) value object and improved cache expiration logic":"Implemented TTL (time-to-live) value object and improved cache expiration logic",
+      "Proposed Rector to simplify code refactoring and Symfony updates":"Proposed Rector to simplify code refactoring and Symfony updates"
+    }
+  },
+  "posts": {
+    "eyebrow":"Blog","heading":"Posts","subtitle":"Notes on backend development, tools, and things I learn along the way.","readPost":"Read post","backToPosts":"Back to posts",
+    "post": {
+      "title":"Test post: how a blog post will look","description":"A short demo post to preview the layout, typography, and reading experience.","date":"May 17, 2026","tags":["demo","blog"],
+      "intro":"This is a sample post page to preview the future blog layout. It shows the title, meta information, and readable content styled consistently with the rest of the site.",
+      "sections":[
+        {"heading":"What this page demonstrates","paragraphs":["The goal of this test post is simple: to validate spacing, typography, and the overall reading experience in both light and dark themes.","Later, posts can be powered by Markdown/MDX, loaded from files or a CMS, and enriched with metadata, code blocks, images, and multilingual content."]},
+        {"heading":"Example content block","paragraphs":["A real article might cover backend topics like Symfony architecture, OpenCart integrations, performance tuning, or practical notes from day-to-day development.","For now, this placeholder content helps confirm that long-form text remains comfortable to read on desktop and mobile."]}
+      ]
+    }
+  },
+  "footer": {"madeWith":"Made with love and Green Teas ❤️","lastUpdated":"Last updated:"},
+  "notFound": {"heading":"Page not found","text":"The page you were looking for doesn't exist or has moved.","backHome":"Back to home"}
+}

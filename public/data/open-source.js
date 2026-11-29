@@ -13,7 +13,7 @@ const projects = [
         link: "https://github.com/sculpin/sculpin/pull/487",
         status: "Merged",
         date: "Jun 29, 2024",
-        description: "Update dependency",
+        description: "Update dflydev/dot-access-configuration dependency",
     },
     {
         id: 2,
