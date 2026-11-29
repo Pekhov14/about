@@ -1,0 +1,17 @@
+{
+  "selector": "#cv-container",
+  "targets": [
+    {
+      "url": "http://localhost:3000/cv",
+      "output": "public/download/en/cv_anton_pekhov_backend_developer.pdf"
+    },
+    {
+      "url": "http://localhost:3000/ru/cv",
+      "output": "public/download/ru/cv_anton_pekhov_backend_developer.pdf"
+    },
+    {
+      "url": "http://localhost:3000/uk/cv",
+      "output": "public/download/uk/cv_anton_pekhov_backend_developer.pdf"
+    }
+  ]
+}

@@ -35,7 +35,7 @@ export function CvPage() {
                   className="mx-auto mb-4 h-24 w-24 rounded-full border-4 border-[var(--site-border)] object-cover object-center"
                 />
               </div>
-              <h2 className="text-2xl font-bold text-[var(--site-text)]">Anthony Pekhov</h2>
+              <h2 className="text-2xl font-bold text-[var(--site-text)]">{cv.name}</h2>
               <p className="text-[var(--site-muted)]">{cv.role}</p>
             </div>
 

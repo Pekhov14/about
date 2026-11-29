@@ -13,7 +13,8 @@
     "start": "next start",
     "export": "next export",
     "lint": "eslint .",
-    "lint:fix": "eslint . --fix"
+    "lint:fix": "eslint . --fix",
+    "cv:generate": "node scripts/generate-cv.mjs"
   },
   "dependencies": {
     "@nextui-org/react": "^2.2.10",
@@ -52,6 +53,7 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "^15.5.29",
     "postcss": "^8.4.38",
+    "puppeteer-core": "^25.19.0",
     "tailwindcss": "^3.4.3",
     "typescript": "^5.4.4"
   }
