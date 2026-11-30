@@ -2,8 +2,6 @@ import type { Config } from "tailwindcss"
 import type { PluginAPI } from "tailwindcss/types/config"
 import flattenColorPalette from "tailwindcss/lib/util/flattenColorPalette"
 
-// nextui
-import {nextui} from "@nextui-org/react"
 import tailwindcssAnimate from "tailwindcss-animate"
 
 /** @type {import('tailwindcss').Config} */
@@ -12,7 +10,6 @@ const config = {
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
     './app/**/*.{js,ts,jsx,tsx,mdx}',
-    "./node_modules/@nextui-org/theme/dist/**/*.{js,ts,jsx,tsx}",
   ],
   darkMode: "class",
   theme: {
@@ -92,7 +89,6 @@ const config = {
   plugins: [
       addVariablesForColors,
       tailwindcssAnimate,
-      nextui(),
   ],
 } satisfies Config
 

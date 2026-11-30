@@ -1,6 +1,7 @@
 import type {Metadata} from 'next'
+import {BreadcrumbJsonLd} from '@/components/StructuredData'
 import {PostsPage} from '@/components/pages/PostsPage'
-import {isLocale} from '@/lib/i18n'
+import {getDictionary, isLocale} from '@/lib/i18n'
 import {createPageMetadata} from '@/lib/seo'
 
 export async function generateMetadata({
@@ -18,5 +19,15 @@ export default async function Posts({
   params: Promise<{locale: string}>
 }) {
   const {locale} = await params
-  return <PostsPage locale={isLocale(locale) ? locale : 'en'} />
+  const activeLocale = isLocale(locale) ? locale : 'en'
+
+  return (
+    <>
+      <BreadcrumbJsonLd
+        locale={activeLocale}
+        items={[{name: getDictionary(activeLocale).nav.posts, path: '/posts'}]}
+      />
+      <PostsPage locale={activeLocale} />
+    </>
+  )
 }

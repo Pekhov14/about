@@ -96,7 +96,7 @@
   "posts": {
     "eyebrow":"Blog","heading":"Posts","subtitle":"Notes on backend development, tools, and things I learn along the way.","readPost":"Read post","backToPosts":"Back to posts",
     "post": {
-      "title":"Test post: how a blog post will look","description":"A short demo post to preview the layout, typography, and reading experience.","date":"May 17, 2026","tags":["demo","blog"],
+      "title":"Test post: how a blog post will look","description":"A short demo post to preview the layout, typography, and reading experience.","date":"May 17, 2026","publishedAt":"2026-05-17","tags":["demo","blog"],
       "intro":"This is a sample post page to preview the future blog layout. It shows the title, meta information, and readable content styled consistently with the rest of the site.",
       "sections":[
         {"heading":"What this page demonstrates","paragraphs":["The goal of this test post is simple: to validate spacing, typography, and the overall reading experience in both light and dark themes.","Later, posts can be powered by Markdown/MDX, loaded from files or a CMS, and enriched with metadata, code blocks, images, and multilingual content."]},
