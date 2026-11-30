@@ -7,9 +7,17 @@ import {
   type Locale,
 } from '@/lib/i18n'
 
+// NEXT_PUBLIC_SITE_URL is the explicit production URL. On Vercel,
+// VERCEL_PROJECT_PRODUCTION_URL is the stable production domain and is also
+// set for preview deployments, so OG/canonical URLs never point at a
+// throwaway deployment domain.
 const configuredUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'https://anton-pekhov.vercel.app')
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : 'https://anton-pekhov.vercel.app')
 
 export const siteUrl = `${new URL(configuredUrl).origin}/`
 export const siteName = 'Anthony Pekhov'
