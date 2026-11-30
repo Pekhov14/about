@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import {FaqJsonLd} from '@/components/FaqJsonLd'
-import {isLocale} from '@/lib/i18n'
+import {BreadcrumbJsonLd} from '@/components/StructuredData'
+import {getDictionary, isLocale} from '@/lib/i18n'
 import {createPageMetadata} from '@/lib/seo'
 
 export async function generateMetadata({
@@ -21,11 +22,16 @@ export default async function FaqLayout({
   params: Promise<{locale: string}>
 }) {
   const {locale} = await params
+  const activeLocale = isLocale(locale) ? locale : 'en'
 
   return (
     <>
+      <BreadcrumbJsonLd
+        locale={activeLocale}
+        items={[{name: getDictionary(activeLocale).nav.faq, path: '/faq'}]}
+      />
+      <FaqJsonLd locale={activeLocale} />
       {children}
-      <FaqJsonLd locale={isLocale(locale) ? locale : 'en'} />
     </>
   )
 }

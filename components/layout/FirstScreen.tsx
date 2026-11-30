@@ -16,8 +16,9 @@ const FirstScreen = () => {
         sizes: '(max-width: 1024px) 100vw, 45vw',
         className: 'object-contain object-bottom drop-shadow-[0_20px_50px_color-mix(in_srgb,var(--site-accent)_18%,transparent)]',
     } as const
-    const {props: desktopImageProps} = getImageProps({...heroImage, loading: 'eager', fetchPriority: 'high'})
-    const {props: mobileImageProps} = getImageProps({...heroImage, loading: 'eager', fetchPriority: 'high'})
+    // The whole image block is hidden below lg, so keep it lazy: browsers do not
+    // fetch lazy images inside display:none containers on mobile.
+    const {props: heroImageProps} = getImageProps({...heroImage, loading: 'lazy'})
 
     return (
         <section className="relative overflow-x-clip bg-[var(--site-bg)] px-4 pt-16 pb-24 text-[var(--site-text)] sm:px-6 sm:pb-28 lg:px-8 lg:pb-[1.6rem]">
@@ -96,8 +97,12 @@ const FirstScreen = () => {
 
                     <div className="relative aspect-[4/5] w-full translate-y-2 sm:translate-y-4 lg:translate-y-6">
                         <picture>
-                            <source media="(min-width: 1024px)" srcSet={desktopImageProps.srcSet}/>
-                            <img {...mobileImageProps} alt={hero.imageAlt}/>
+                            <source
+                                media="(min-width: 1024px)"
+                                srcSet={heroImageProps.srcSet}
+                                sizes={heroImageProps.sizes}
+                            />
+                            <img {...heroImageProps} alt={hero.imageAlt} />
                         </picture>
                     </div>
                 </m.div>

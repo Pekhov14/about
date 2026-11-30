@@ -1,18 +1,19 @@
 import type {Metadata} from 'next'
 import {NotFoundPage} from '@/components/pages/NotFoundPage'
-import {getDictionary} from '@/lib/i18n'
-import {createMetadata} from '@/lib/seo'
+import {getDictionary, isLocale} from '@/lib/i18n'
 
-const dictionary = getDictionary('en')
+type NotFoundParams = {params: Promise<{locale: string}>}
 
-export const metadata: Metadata = {
-  ...createMetadata({
-    locale: 'en',
+export async function generateMetadata({params}: NotFoundParams): Promise<Metadata> {
+  const {locale} = await params
+  const activeLocale = isLocale(locale) ? locale : 'en'
+  const dictionary = getDictionary(activeLocale)
+
+  return {
     title: dictionary.meta.notFound.title,
     description: dictionary.meta.notFound.description,
-    path: '/',
-  }),
-  robots: {index: false, follow: false},
+    robots: {index: false, follow: false},
+  }
 }
 
 export default function NotFound() {

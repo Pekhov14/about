@@ -18,6 +18,11 @@ const nextConfig = {
   // Allows production builds into a separate folder while `next dev` is running.
   distDir: process.env.NEXT_DIST_DIR || '.next',
   poweredByHeader: false,
+  experimental: {
+    // The only root layout lives under [locale], so unmatched URLs need a
+    // standalone 404 that can render its own <html>/<body>.
+    globalNotFound: true,
+  },
   async headers() {
     return [
       {

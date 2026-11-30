@@ -13,15 +13,20 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(url)
   }
 
+  // Pass the public locale to global-not-found, which renders outside the
+  // [locale] layout and therefore has no route params to read.
+  const requestHeaders = new Headers(request.headers)
+  requestHeaders.set('x-site-locale', localizedPrefixes.has(firstSegment) ? firstSegment : 'en')
+
   // /ru/... and /uk/... already match the [locale] route.
   if (localizedPrefixes.has(firstSegment)) {
-    return NextResponse.next()
+    return NextResponse.next({request: {headers: requestHeaders}})
   }
 
   // Everything else is served by the English branch internally.
   const url = request.nextUrl.clone()
   url.pathname = `/en${pathname === '/' ? '' : pathname}`
-  return NextResponse.rewrite(url)
+  return NextResponse.rewrite(url, {request: {headers: requestHeaders}})
 }
 
 export const config = {
